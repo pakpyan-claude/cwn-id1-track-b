@@ -4,6 +4,15 @@
 Run on the GPU host, where NGINX listens on 127.0.0.1:8080. Each invocation
 benchmarks one serving configuration (c1, c2, or c3); reconfigure the service
 between invocations. Inputs are the hidden_eval manifest and its id-named files.
+
+Failover (C4, after c3; appends to the same loadgen_raw.jsonl / summary.json):
+  python ai/loadgen/loadgen.py --config failover \
+    --stop-cmd 'kill "$(cat results/serving/vllm_gpu1.pid)"' \
+    --restart-cmd 'GPUS=1 bash app/ai/serve/start_c3.sh'
+  N_f = max(1, floor(c3 capacity x 0.5)) from summary.json (or --n-users) · 90 s
+  without warm-up · --stop-cmd at second 30 · --restart-cmd after second 90 ·
+  writes failover_timeline.json and summary["failover"] (errors + stream_broken
+  for [0,30) [30,40) [40,90)).
 """
 
 from __future__ import annotations
@@ -15,6 +24,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -314,9 +324,92 @@ async def benchmark(args: argparse.Namespace) -> None:
     print(f"Wrote {raw_path} and {summary_path}; {args.config} capacity={capacity}", flush=True)
 
 
+def run_shell(command: str) -> None:
+    completed = subprocess.run(command, shell=True, check=False)
+    print(f"[failover] $ {command} -> exit {completed.returncode}", flush=True)
+
+
+def to_epoch(value: str) -> float:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+
+async def failover(args: argparse.Namespace) -> None:
+    items = load_order(args.manifest, args.input_dir, args.nonce)
+    prompt = args.prompt.read_text(encoding="utf-8").strip()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    raw_path = args.output_dir / "loadgen_raw.jsonl"
+    summary_path = args.output_dir / "summary.json"
+    prior: dict[str, Any] = {}
+    if summary_path.exists():
+        try:
+            prior = json.loads(summary_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prior = {}
+    n = args.n_users or max(1, int((prior.get("c3") or {}).get("capacity", 0) * 0.5))
+    stop: dict[str, float] = {}
+
+    async def stopper(t0: float) -> None:
+        await asyncio.sleep(max(0.0, t0 + args.stop_at - time.time()))
+        stop["epoch"] = time.time()
+        print(f"[failover] t={stop['epoch'] - t0:.2f}s stop GPU 1 replica", flush=True)
+        await asyncio.to_thread(run_shell, args.stop_cmd)
+
+    print(f"[failover] N_f={n} for {args.failover_duration:g}s, stop at {args.stop_at:g}s", flush=True)
+    with raw_path.open("a", encoding="utf-8") as output:
+        t0 = time.time()
+        level, rows = await asyncio.gather(
+            run_level(config="failover", n=n, run=args.run, items=items, prompt=prompt,
+                      output=output, warmup=0.0, duration=args.failover_duration),
+            stopper(t0),
+        )
+        t0 = level[0]
+        rows = level[1]
+    restart_epoch = None
+    if args.restart_cmd:
+        restart_epoch = time.time()
+        await asyncio.to_thread(run_shell, args.restart_cmd)
+
+    stop_rel = stop["epoch"] - t0
+    counts = {key: [0, 0] for key in ("0_30", "30_40", "40_90")}  # [errors, stream_broken]
+    for row in rows:
+        start_rel = to_epoch(row["t_start"]) - t0
+        end_rel = to_epoch(row["t_end"]) - t0 if row.get("t_end") else None
+        if start_rel < 30 and not (end_rel is not None and end_rel <= stop_rel):
+            key = "30_40"  # started before the stop, still streaming when it happened
+        elif start_rel < 30:
+            key = "0_30"
+        elif start_rel < 40:
+            key = "30_40"
+        else:
+            key = "40_90"
+        if is_error(row):
+            counts[key][0] += 1
+        if row.get("stream_broken"):
+            counts[key][1] += 1
+    result = {"n_users": n, "requests": len(rows)}
+    for key, (errors, broken) in counts.items():
+        result[f"errors_{key}"] = errors
+    for key, (errors, broken) in counts.items():
+        result[f"stream_broken_{key}"] = broken
+    result["pass"] = counts["40_90"][0] == 0
+    timeline = {
+        "tag": TAG,
+        "t0_utc": utc_iso(t0),
+        "stop_utc": utc_iso(stop["epoch"]),
+        "restart_utc": utc_iso(restart_epoch),
+        "stopped_upstreams": [value.strip() for value in args.stopped_upstreams.split(",") if value.strip()],
+        "n_users": n,
+    }
+    (args.output_dir / "failover_timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    prior.update({"tag": TAG, "failover": result})
+    prior.setdefault("slo", {"ttft_p95_ms_max": SLO_TTFT_MS, "speed_p5_tps_min": SLO_SPEED_TPS, "error_rate_pct_max_exclusive": 1.0})
+    summary_path.write_text(json.dumps(prior, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[failover] {json.dumps(result)}", flush=True)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", choices=("c1", "c2", "c3"), default="c3")
+    parser.add_argument("--config", choices=("c1", "c2", "c3", "failover"), default="c3")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--input-dir", type=Path, default=DEFAULT_INPUT_DIR)
     parser.add_argument("--prompt", type=Path, default=DEFAULT_PROMPT)
@@ -326,6 +419,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--levels", type=int, nargs="+", default=list(LEVELS))
     parser.add_argument("--warmup", type=float, default=WARMUP_SECONDS)
     parser.add_argument("--duration", type=float, default=MEASURE_SECONDS)
+    parser.add_argument("--n-users", type=int, default=0, help="failover: N_f (default from summary c3 capacity)")
+    parser.add_argument("--stop-cmd", default='kill "$(cat results/serving/vllm_gpu1.pid)"',
+                        help="failover: shell command that stops the GPU 1 replica (port 8002)")
+    parser.add_argument("--restart-cmd", default="", help="failover: shell command run after the window")
+    parser.add_argument("--stopped-upstreams", default="127.0.0.1:8002")
+    parser.add_argument("--stop-at", type=float, default=30.0)
+    parser.add_argument("--failover-duration", type=float, default=90.0)
     args = parser.parse_args()
     if not args.levels or any(n < 1 or n > 512 for n in args.levels):
         parser.error("--levels must contain values between 1 and 512")
@@ -336,6 +436,7 @@ def parse_args() -> argparse.Namespace:
 
 if __name__ == "__main__":
     try:
-        asyncio.run(benchmark(parse_args()))
+        _args = parse_args()
+        asyncio.run(failover(_args) if _args.config == "failover" else benchmark(_args))
     except KeyboardInterrupt:
         sys.exit(130)

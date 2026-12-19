@@ -8,6 +8,11 @@ HW_DIR="$(cd -- "$APP_DIR/.." && pwd)"
 ADAPTER_DIR="${ADAPTER_DIR:-$HW_DIR/results/train/adapter}"
 SERVING_DIR="${SERVING_DIR:-$HW_DIR/results/serving}"
 MODEL="Qwen/Qwen3-4B-Instruct-2507"
+# Which replicas to start and how many sequences each may batch:
+#   c1: GPUS=0 MAX_NUM_SEQS=1     c2: GPUS=0     c3 (default): GPUS="0 1"
+#   restart the GPU 1 group after the failover window (C4): GPUS=1
+GPUS="${GPUS:-0 1}"
+MAX_NUM_SEQS="${MAX_NUM_SEQS:-256}"
 
 if [[ ! -d "$ADAPTER_DIR" ]]; then
   echo "LoRA adapter directory not found: $ADAPTER_DIR" >&2
@@ -20,7 +25,7 @@ fi
 
 mkdir -p "$SERVING_DIR"
 
-for gpu in 0 1; do
+for gpu in $GPUS; do
   port=$((8001 + gpu))
   pid_file="$SERVING_DIR/vllm_gpu${gpu}.pid"
   log_file="$SERVING_DIR/vllm_gpu${gpu}.log"
@@ -46,12 +51,13 @@ start_replica() {
     --port "$port" \
     --enable-lora \
     --lora-modules "voc=$ADAPTER_DIR" \
-    --max-num-seqs 256 \
+    --max-num-seqs "$MAX_NUM_SEQS" \
     --gpu-memory-utilization 0.90 \
     >"$log_file" 2>&1 </dev/null &
   echo "$!" >"$pid_file"
   echo "Started vLLM GPU $gpu on 127.0.0.1:$port (PID $(<"$pid_file")); log: $log_file"
 }
 
-start_replica 0 8001
-start_replica 1 8002
+for gpu in $GPUS; do
+  start_replica "$gpu" $((8001 + gpu))
+done

@@ -72,3 +72,13 @@ dagplan.py report voiceofcustomer
 หลังดึงผลออกมา: `ai/train/DECISION.md` มาจากคำตอบที่ชนะของ B08 (`out/B08.md`) · unit test ของ B03 ย้ายมาไว้ที่ `web/lib/rules.test.mjs` (แก้ import เป็น `./rules.ts`) · ชุดทดสอบ Dispatcher ของ B05 อยู่ที่ `web/tests/dispatcher/`
 
 ผลลัพธ์: `app/` · `agent-team/` (board.md · state.json · ledger.jsonl) · `plan/REPORT.md` · `plan/gantt-actual.png` · `plan/compare.png` · `plan/blocks.b2.json`
+
+## ซ้อมก่อนเช่าเครื่อง (Step 3)
+
+```text
+เริ่ม Step 3
+```
+
+บริบทที่ให้ AI ใช้: checklist ข้อ "ซ้อมเทรน 1 epoch, eval, loadgen, dashboard กับ mock หรือข้อมูลชุดเล็ก" · หัวข้อ "การวัด Serving" · "รูปแบบล็อก NGINX" · "รูปแบบของไฟล์ผล" ในโจทย์กลาง
+
+ผลและบั๊กที่แก้: `results/answers/S3-rehearsal.md`
