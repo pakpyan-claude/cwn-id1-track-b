@@ -17,7 +17,13 @@
 2. **ไม่มีขั้น Failover (C4)** → เพิ่มโหมด `--config failover` ใน `loadgen.py`: N_f จาก `summary.json` · 90 วินาที · `--stop-cmd` ที่วินาที 30 (ค่าเริ่มต้น `kill "$(cat results/serving/vllm_gpu1.pid)"`) · นับ error และ `stream_broken` แยกช่วง · เขียน `failover_timeline.json` และ `summary["failover"]`
 3. **`start_c3.sh` เปิดได้แค่แบบ c3** → เพิ่ม `GPUS` และ `MAX_NUM_SEQS`: c1 = `GPUS=0 MAX_NUM_SEQS=1` · c2 = `GPUS=0` · เปิด GPU 1 กลับหลัง Failover = `GPUS=1`
 
+## ซ้อม `prepare_data.py` กับ wisesight จริง
+
+ผล: train 8,000 (pos 1,387 · neu 4,443 · neg 2,002 · q 168) · val 800 (145 · 426 · 218 · 11) · เลขแถวตรงสูตร `sorted(random.Random(SEED).sample(...))` ทั้งสองชุด · `common.load_examples()` ที่ `train.py` ใช้อ่านได้ครบ · ไม่ได้โหลด split `test`
+
+4. **`split.json` ไม่ตรงรูปแบบของโจทย์กลาง** — ใช้คีย์ `validation` (โจทย์: `train` และ `val`) และ sha256 คิดจากข้อความที่ตัดเหลือ 500 ตัว (โจทย์: ข้อความหลังตัดช่องว่างหัวท้าย) ซึ่งมีผลจริงกับ 212 ข้อความที่ยาวเกิน 500 → แก้ทั้งสองข้อ · เขียนไฟล์ลงโฟลเดอร์เดียวกับ `train.py` (`<hw>/results/train` หรือ `$RESULTS_DIR`) แทนโฟลเดอร์ปัจจุบัน
+
 ## ยังซ้อมไม่ได้
 
-- `prepare_data.py` กับ wisesight จริง และ Qwen3-4B จริง: เครื่องเรามี VRAM 4 GB
+- Qwen3-4B จริง: เครื่องเรามี VRAM 4 GB
 - vLLM + LoRA และ loadgen ระดับสูง: ต้องใช้เครื่องเช่า
