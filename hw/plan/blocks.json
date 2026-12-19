@@ -1,5 +1,5 @@
 {
-  "goal": "สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/",
+  "goal": "สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/",
   "name": "voiceofcustomer",
   "blocks": [
     {
@@ -15,19 +15,22 @@
     },
     {
       "id": "B02",
-      "title": "โลโก้ VoiceOfCustomer",
+      "title": "โลโก้ VoiceOfCustomer (วาดด้วยสคริปต์)",
       "size": "S",
       "depends_on": [],
-      "skill": "image",
+      "skill": "cyolo",
       "difficulty": 1,
       "output": "web/public/logo.png",
-      "done": "PNG โลโก้กรอบข้อความแชตกับหน้ายิ้ม เฉย และบึ้ง สไตล์ flat พื้นสว่าง อ่านได้ที่ขนาด 32 px"
+      "done": "web/public/logo.png เป็น PNG 256×256 พื้นโปร่ง รูปกรอบข้อความแชตกับหน้ายิ้ม เฉย และบึ้ง สไตล์ flat อ่านได้ที่ 32 px สร้างจาก web/public/make_logo.py (Pillow) ที่รันซ้ำได้",
+      "detail": "แทร็ก A ข้อ 10 ใช้สกิล image แล้วล้ม เพราะบัญชี Codex นี้ไม่มีเครื่องมือสร้างภาพ จึงวาดด้วยโค้ดตั้งแต่แรก"
     },
     {
       "id": "B03",
       "title": "กติกา R1–R4 · G1–G12 · parseAnswer · BUG_MODE + unit test",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 4,
@@ -40,7 +43,9 @@
       "id": "B04",
       "title": "mock-ai-0/1 แบบ OpenAI + logprobs + NGINX โหมดจำลอง",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "output": "mock-ai/app.py",
@@ -51,7 +56,10 @@
       "id": "B05",
       "title": "Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน",
       "size": "M",
-      "depends_on": ["B01", "B03"],
+      "depends_on": [
+        "B01",
+        "B03"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 4,
@@ -64,7 +72,10 @@
       "id": "B06",
       "title": "API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API",
       "size": "L",
-      "depends_on": ["B01", "B03"],
+      "depends_on": [
+        "B01",
+        "B03"
+      ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "web/app/api/batches/route.ts",
@@ -75,7 +86,10 @@
       "id": "B07",
       "title": "หน้าเว็บทั้งหมด + data-testid",
       "size": "L",
-      "depends_on": ["B02", "B06"],
+      "depends_on": [
+        "B02",
+        "B06"
+      ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "web/app/submit/page.tsx",
@@ -97,7 +111,9 @@
       "id": "B09",
       "title": "เตรียม wisesight_sentiment + split.json + prompt.md",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 2,
       "output": "ai/train/prepare_data.py",
@@ -108,20 +124,25 @@
       "id": "B10",
       "title": "สคริปต์เทรน LoRA + วัด Validation (Baseline เทียบ)",
       "size": "L",
-      "depends_on": ["B08", "B09"],
+      "depends_on": [
+        "B08",
+        "B09"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 4,
       "max_rounds": 2,
       "output": "ai/train/train.py",
-      "done": "เทรนด้วย SEED 368965357 ตาม DECISION.md · train-log.csv ทุก optimizer step · val-log.csv ทุก epoch (val_metric = macro_f1) · เลือก checkpoint จาก val · บันทึก adapter + adapter.tar.gz · val_predictions.jsonl ของ Baseline และโมเดลที่เทรนด้วย temperature 0 max_tokens 16 · train-config.json · model-card.json · curves.png",
+      "done": "train.py · eval_val.py · common.py ใน ai/train/ ทำครบตามสเปก: SEED 368965357 · ค่าตาม DECISION.md · train-log.csv ทุก optimizer step · val-log.csv ทุก epoch (val_metric = macro_f1) · เลือก checkpoint จาก val · บันทึก adapter + adapter.tar.gz · val_predictions.jsonl ของ Baseline และโมเดลที่เทรนด้วย temperature 0 max_tokens 16 · train-config.json · model-card.json · curves.png · ตรวจด้วย smoke test บน CPU: โมเดล causal LM ขนาดจิ๋วที่สร้างจาก config ในเครื่อง (ไม่ดาวน์โหลด Qwen3-4B) กับข้อมูลสังเคราะห์ชุดเล็ก 1–2 epoch แล้วได้ไฟล์ผลทุกไฟล์ในรูปแบบถูกต้อง · การเทรนจริงบน GPU ทำในระยะ M ไม่ใช่เกณฑ์ของบล็อกนี้",
       "detail": "ใช้ peft + transformers (bitsandbytes ถ้า qlora) · callback เขียน CSV แบบ flush ทันที (Dashboard อ่านสด) · หยุดเองก่อน 60 นาที · eval_val.py ใช้ parseAnswer สูตรเดียวกับ web/lib/rules.ts (port เป็น Python) และคิด macro_f1 · recall_neg · accuracy_pct"
     },
     {
       "id": "B11",
       "title": "Serving vLLM 2 GPU + LoRA + NGINX c1/c2/c3",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "output": "ai/serve/start_c3.sh",
@@ -132,7 +153,9 @@
       "id": "B12",
       "title": "สคริปต์วัดคุณภาพ + loadgen แบบ stream + Failover",
       "size": "M",
-      "depends_on": ["B11"],
+      "depends_on": [
+        "B11"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "output": "ai/loadgen/loadgen.py",
@@ -143,7 +166,9 @@
       "id": "B13",
       "title": "Live Training Dashboard 1280×720",
       "size": "S",
-      "depends_on": ["B10"],
+      "depends_on": [
+        "B10"
+      ],
       "skill": "cyolo",
       "difficulty": 2,
       "output": "dashboard/index.html",
@@ -154,7 +179,14 @@
       "id": "B14",
       "title": "รวมระบบ + ทดสอบโหมดจำลอง",
       "size": "M",
-      "depends_on": ["B04", "B05", "B07", "B10", "B12", "B13"],
+      "depends_on": [
+        "B04",
+        "B05",
+        "B07",
+        "B10",
+        "B12",
+        "B13"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "exclusive": true,

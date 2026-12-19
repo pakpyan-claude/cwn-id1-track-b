@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# Run from any working directory. Override ADAPTER_DIR / SERVING_DIR when the
+# homework artifacts are stored elsewhere on the rented node.
+APP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
+HW_DIR="$(cd -- "$APP_DIR/.." && pwd)"
+ADAPTER_DIR="${ADAPTER_DIR:-$HW_DIR/results/train/adapter}"
+SERVING_DIR="${SERVING_DIR:-$HW_DIR/results/serving}"
+MODEL="Qwen/Qwen3-4B-Instruct-2507"
+
+if [[ ! -d "$ADAPTER_DIR" ]]; then
+  echo "LoRA adapter directory not found: $ADAPTER_DIR" >&2
+  exit 1
+fi
+if ! command -v vllm >/dev/null 2>&1; then
+  echo "vllm is not installed or not on PATH" >&2
+  exit 1
+fi
+
+mkdir -p "$SERVING_DIR"
+
+for gpu in 0 1; do
+  port=$((8001 + gpu))
+  pid_file="$SERVING_DIR/vllm_gpu${gpu}.pid"
+  log_file="$SERVING_DIR/vllm_gpu${gpu}.log"
+
+  if [[ -f "$pid_file" ]] && kill -0 "$(<"$pid_file")" 2>/dev/null; then
+    echo "GPU $gpu vLLM already running (PID $(<"$pid_file"))" >&2
+    exit 1
+  fi
+  if command -v nvidia-smi >/dev/null 2>&1 && \
+     nvidia-smi --id="$gpu" --query-compute-apps=pid --format=csv,noheader 2>/dev/null | grep -q .; then
+    echo "GPU $gpu already has a compute process; stop it before starting c3" >&2
+    exit 1
+  fi
+done
+
+start_replica() {
+  local gpu="$1" port="$2"
+  local pid_file="$SERVING_DIR/vllm_gpu${gpu}.pid"
+  local log_file="$SERVING_DIR/vllm_gpu${gpu}.log"
+
+  CUDA_VISIBLE_DEVICES="$gpu" nohup vllm serve "$MODEL" \
+    --host 127.0.0.1 \
+    --port "$port" \
+    --enable-lora \
+    --lora-modules "voc=$ADAPTER_DIR" \
+    --max-num-seqs 256 \
+    --gpu-memory-utilization 0.90 \
+    >"$log_file" 2>&1 </dev/null &
+  echo "$!" >"$pid_file"
+  echo "Started vLLM GPU $gpu on 127.0.0.1:$port (PID $(<"$pid_file")); log: $log_file"
+}
+
+start_replica 0 8001
+start_replica 1 8002

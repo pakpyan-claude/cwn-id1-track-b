@@ -46,3 +46,29 @@ dagplan.py plan voiceofcustomer-fix --accounts yolo1:80,yolo2:0,cyolo1:80    # B
 ```
 
 ผลลัพธ์: `plan/blocks.json` · `plan/PLAN.md` · `plan/dag.png` · `plan/gantt-plan.png` · `plan/gantt-whatif.png` · `plan/gantt-whatif-fix.png`
+
+### B3 · ให้ทีม agent สร้างโค้ดจริง
+
+```text
+เริ่มแทร็ก B
+```
+
+บริบทที่ให้ AI ใช้: `plan/blocks.json` (แก้ B02 · B10 ก่อนรันตามบทเรียนจากแทร็ก A) · `docs/` · `spec/PROBLEM.md` (= โจทย์ข้อ 2) · `spec/HOMEWORK.md` (= โจทย์กลาง) คัดลอกเข้า `/workspace/plans/voiceofcustomer/app/hw/` ใน container `multi-account` · สกิล `dag-planner` และ `agent-team`
+
+คำสั่งที่รัน (ใน container):
+
+```bash
+team.py quota
+dagplan.py dag voiceofcustomer --blocks /workspace/plans/voiceofcustomer/blocks.json
+dagplan.py plan voiceofcustomer        # โควตาจริง · k จาก run แทร็ก A
+dagplan.py export voiceofcustomer
+dagplan.py run voiceofcustomer --detach                                   # รอบ 1: B01 ถูก OOM ฆ่า
+team.py run graph.json --resume 20261219-045101-aeko --max-total 2         # รอบ 2: ok 7 · OOM/timeout 3
+# ปิด stack ที่ค้างใน container (แทร็ก A · b07pg · next-server)
+team.py run graph.json --resume 20261219-045101-aeko --per-account 1 --max-total 2 --timeout 5400   # รอบ 3: ok 14/14
+dagplan.py report voiceofcustomer
+```
+
+หลังดึงผลออกมา: `ai/train/DECISION.md` มาจากคำตอบที่ชนะของ B08 (`out/B08.md`) · unit test ของ B03 ย้ายมาไว้ที่ `web/lib/rules.test.mjs` (แก้ import เป็น `./rules.ts`) · ชุดทดสอบ Dispatcher ของ B05 อยู่ที่ `web/tests/dispatcher/`
+
+ผลลัพธ์: `app/` · `agent-team/` (board.md · state.json · ledger.jsonl) · `plan/REPORT.md` · `plan/gantt-actual.png` · `plan/compare.png` · `plan/blocks.b2.json`

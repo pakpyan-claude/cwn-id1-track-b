@@ -1,0 +1,84 @@
+services:
+  web:
+    build:
+      context: ./web
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-1b-m8nn37}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      AI_MODEL: ${AI_MODEL:-voc}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-voc}:${POSTGRES_PASSWORD:-voc-local-password}@db:5432/${POSTGRES_DB:-voc}
+      SCHEMA_FILE: /app/db/schema.sql
+      DISPATCHER_AUTOSTART: ${DISPATCHER_AUTOSTART:-1}
+      GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    ports:
+      - "3430:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-voc}
+      POSTGRES_USER: ${POSTGRES_USER:-voc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voc-local-password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./web/db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    ports:
+      - "8080:8080"
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      NGINX_ENVSUBST_FILTER: AI_API_KEY
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/nginx
+    restart: unless-stopped
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_INSTANCE: mock-ai-0
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-voc}:${POSTGRES_PASSWORD:-voc-local-password}@db:5432/${POSTGRES_DB:-voc}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_INSTANCE: mock-ai-1
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-voc}:${POSTGRES_PASSWORD:-voc-local-password}@db:5432/${POSTGRES_DB:-voc}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

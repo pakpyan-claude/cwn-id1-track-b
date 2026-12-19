@@ -1,0 +1,166 @@
+{
+  "goal": "สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/",
+  "name": "voiceofcustomer",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "โครงโปรเจกต์ docker compose + DB schema",
+      "size": "S",
+      "depends_on": [],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "docker-compose.yml",
+      "done": "docker-compose.yml มี 5 service (web, db, nginx, mock-ai-0, mock-ai-1) web พอร์ต 3430 · .env.example ครบตาม DESIGN 7.1 · web/db/schema.sql สร้างตารางตาม ER (รวม mock_attempts) และ seed 4 บัญชี",
+      "detail": "อ่าน hw/docs/DESIGN.md หัวข้อ 2 และ 7.1–7.2 · .env.example: AI_MODE=mock, ENABLE_TEST_API=1, TEST_KEY=hw-test-key, BUG_MODE=0, MOCK_DELAY_MS=200, STUDENT_TAG=hw-1b-m8nn37, AI_BASE_URL=http://nginx:8080, AI_API_KEY=mock-key, AI_MODEL=voc · web/package.json, tsconfig, next.config, Dockerfile · web รัน migration + seed เอง (รหัสผ่าน Hw-test-pass เก็บเป็น hash) · nginx mount ./logs"
+    },
+    {
+      "id": "B02",
+      "title": "โลโก้ VoiceOfCustomer",
+      "size": "S",
+      "depends_on": [],
+      "skill": "image",
+      "difficulty": 1,
+      "output": "web/public/logo.png",
+      "done": "PNG โลโก้กรอบข้อความแชตกับหน้ายิ้ม เฉย และบึ้ง สไตล์ flat พื้นสว่าง อ่านได้ที่ขนาด 32 px"
+    },
+    {
+      "id": "B03",
+      "title": "กติกา R1–R4 · G1–G12 · parseAnswer · BUG_MODE + unit test",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "review",
+      "worker": "yolo",
+      "difficulty": 4,
+      "max_rounds": 3,
+      "output": "web/lib/rules.ts",
+      "done": "statusOf(answer, L) · splitLines() · validateBatch() · parseAnswer() ผ่าน unit test ทุกแถวใน hw/docs/TEST-DATA.md หัวข้อ 1 · 2 · 10 · L นับ code point หลังตัดส่วนนำจำลอง · BUG_MODE=1 ผิดตรง 3 ข้อตาม BUGS-SECRET.md และ BUG_MODE=0 ไม่ผิดเลย",
+      "detail": "ลำดับ: L<3 หรือ label นอก pos/neu/neg/q → INVALID · neg ≥80 ALERT · neg <80 WARN · q WARN · pos/neu <50 WARN · อื่น OK · conf_pct = floor(exp(sum logprob ของ token ที่ซ้อนช่วงค่า label)×100) ตาม DESIGN หัวข้อ 5 · บรรทัดว่างกลางชุด → ปฏิเสธ · บรรทัดว่างท้ายสุด 1 บรรทัดไม่นับ · G9 floor((2000×ok+den)/(2×den))/10 · test ด้วย vitest ที่ web/lib/rules.test.ts"
+    },
+    {
+      "id": "B04",
+      "title": "mock-ai-0/1 แบบ OpenAI + logprobs + NGINX โหมดจำลอง",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "cyolo",
+      "difficulty": 3,
+      "output": "mock-ai/app.py",
+      "done": "POST /v1/chat/completions ตอบ {\"label\": \"<l>\"} จากส่วนนำ [[l:c]] (ไม่มี = neu 90) พร้อม logprob ln((c+0.5)/100) ให้ parseAnswer ได้ c พอดีทุกค่า 0–100 · รองรับ stream:true + include_usage · poison → 500 ทุกครั้ง · fail2 → 500 สองครั้งแรก · nginx/nginx.conf least_conn + proxy_buffering off + log format hw",
+      "detail": "ตรวจ Bearer key → 401 · นับ fail2 ร่วมกัน 2 ตัวผ่านตาราง mock_attempts (sha256 ของข้อความ) · NGINX แนบ X-Upstream และ X-Request-Id · max_fails=1 · proxy_next_upstream error timeout non_idempotent"
+    },
+    {
+      "id": "B05",
+      "title": "Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน",
+      "size": "M",
+      "depends_on": ["B01", "B03"],
+      "skill": "review",
+      "worker": "yolo",
+      "difficulty": 4,
+      "max_rounds": 3,
+      "output": "web/lib/dispatcher.ts",
+      "done": "worker 8 ตัวหยิบงานด้วย FOR UPDATE SKIP LOCKED · seq ตาม TC-G4-1 ใน TEST-DATA ตรงทุกตำแหน่ง · JSON แปลงไม่ได้นับเป็น attempt ล้มเหลว · ล้ม 3 ครั้ง → ERROR attempts 3 · admitBatch() ตอบ 429 + Retry-After ตามสูตร G6 ที่ P+n 200/201/209",
+      "detail": "ส่ง messages [system จาก ai/train/prompt.md, user = ข้อความ] temperature 0 max_tokens 16 logprobs true top_logprobs 1 stream false · ตาราง dispatcher_state(paused,next_seq,urgent_streak) + pg_advisory_xact_lock(6006) ตาม DESIGN หัวข้อ 6 · timeout 60 s · รอ 500 ms ระหว่าง attempt · อัปเดต upstream_stats จาก X-Upstream"
+    },
+    {
+      "id": "B06",
+      "title": "API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API",
+      "size": "L",
+      "depends_on": ["B01", "B03"],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/api/batches/route.ts",
+      "done": "ทุก route ใน DESIGN 7.3–7.4 ทำงานและตรวจสิทธิ์ G12 (ไม่มีสิทธิ์ → 403) · /api/health ตอบ {\"status\":\"ok\"} · /api/test/reset และ /api/test/dispatcher ต้องมี X-Test-Key · CSV ตาม G11 · /api/telemetry ไม่ส่งข้อความลูกค้า",
+      "detail": "session cookie httpOnly · POST /api/batches JSON {text, urgent} ใช้ splitLines + validateBatch + admitBatch · GET /api/results ตามทีม · POST /api/override (reviewer, เหตุผล ≥ 10 code point) · GET /api/report?date= · GET /api/report.csv"
+    },
+    {
+      "id": "B07",
+      "title": "หน้าเว็บทั้งหมด + data-testid",
+      "size": "L",
+      "depends_on": ["B02", "B06"],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/submit/page.tsx",
+      "done": "หน้า /login /submit (textarea submit-text 1 บรรทัด = 1 ข้อความ) /results /report /telemetry มี data-testid และแอตทริบิวต์ครบตาม DESIGN 7.4 · /results ไม่แบ่งหน้า ≥ 300 แถว โหลดใหม่ทุก 1 วินาที แสดงข้อความ label conf_pct · build-stamp ทุกหน้า",
+      "detail": "data-item = ลำดับบรรทัดเริ่มที่ 1 · override dialog แสดงสถานะ label conf_pct เดิม · report-row มี data-alert red/none · แสดงข้อความลูกค้าด้วย textContent เท่านั้น"
+    },
+    {
+      "id": "B08",
+      "title": "เลือก LoRA/QLoRA · rank · epoch · 1 หรือ 2 GPU",
+      "size": "S",
+      "depends_on": [],
+      "skill": "debate",
+      "difficulty": 3,
+      "output": "ai/train/DECISION.md",
+      "done": "เลือก method (lora/qlora) · lora_rank · learning_rate · epochs · batch · 1 GPU หรือ DDP 2 GPU ให้เทรน Qwen3-4B-Instruct-2507 บน 8,000 ข้อความ (≤ 500 ตัวอักษร) จบใน 45 นาทีบน GPU 24 GB และคาดว่า macro_f1 ≥ 0.450 · พร้อมเหตุผลเชิงตัวเลข",
+      "detail": "คลาส q มีน้อย ต้องจับได้บ้าง (macro_f1 ไม่ใช่ accuracy) · เทรนเฉพาะ token คำตอบ {\"label\": \"...\"} · ห้ามใช้ test split · เลือก checkpoint จาก val 800 ข้อความเท่านั้น"
+    },
+    {
+      "id": "B09",
+      "title": "เตรียม wisesight_sentiment + split.json + prompt.md",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "ai/train/prepare_data.py",
+      "done": "โหลด pythainlp/wisesight_sentiment ด้วย HF_TOKEN จาก env · train = sorted(random.Random(368965357).sample(range(21628), 8000)) · val = sorted(random.Random(368965357).sample(range(2404), 800)) · ตัด 500 ตัวอักษร · ไม่แตะ test · เขียน results/train/split.json (id + sha256 ของข้อความหลัง strip) · prompt.md · DATA-CARD.md (จำนวนต่อ label)",
+      "detail": "label 0 pos 1 neu 2 neg 3 q · หยุดพร้อมข้อความชัดเมื่อจำนวนแถวไม่ใช่ 21,628 / 2,404 · prompt.md สั่งให้ตอบ JSON {\"label\": \"pos|neu|neg|q\"} อย่างเดียว ห้ามพิมพ์ความมั่นใจ"
+    },
+    {
+      "id": "B10",
+      "title": "สคริปต์เทรน LoRA + วัด Validation (Baseline เทียบ)",
+      "size": "L",
+      "depends_on": ["B08", "B09"],
+      "skill": "review",
+      "worker": "yolo",
+      "difficulty": 4,
+      "max_rounds": 2,
+      "output": "ai/train/train.py",
+      "done": "เทรนด้วย SEED 368965357 ตาม DECISION.md · train-log.csv ทุก optimizer step · val-log.csv ทุก epoch (val_metric = macro_f1) · เลือก checkpoint จาก val · บันทึก adapter + adapter.tar.gz · val_predictions.jsonl ของ Baseline และโมเดลที่เทรนด้วย temperature 0 max_tokens 16 · train-config.json · model-card.json · curves.png",
+      "detail": "ใช้ peft + transformers (bitsandbytes ถ้า qlora) · callback เขียน CSV แบบ flush ทันที (Dashboard อ่านสด) · หยุดเองก่อน 60 นาที · eval_val.py ใช้ parseAnswer สูตรเดียวกับ web/lib/rules.ts (port เป็น Python) และคิด macro_f1 · recall_neg · accuracy_pct"
+    },
+    {
+      "id": "B11",
+      "title": "Serving vLLM 2 GPU + LoRA + NGINX c1/c2/c3",
+      "size": "M",
+      "depends_on": ["B01"],
+      "skill": "cyolo",
+      "difficulty": 3,
+      "output": "ai/serve/start_c3.sh",
+      "done": "start_c1.sh (GPU 0 --max-num-seqs 1) · start_c2.sh (GPU 0 continuous batching) · start_c3.sh (vLLM พอร์ต 8001 CUDA_VISIBLE_DEVICES=0 และ 8002 =1 · --enable-lora --lora-modules voc=<adapter> · --max-num-seqs 256 · --gpu-memory-utilization 0.90) · nginx_c1/c2/c3.conf least_conn + proxy_buffering off + ตรวจ key จาก api_key.conf ที่ไม่ commit + log format hw",
+      "detail": "health check รอ /health ของทั้ง 2 replica ก่อนเปิด NGINX · log ไป ~/hw/results/serving/ · max_fails=1 fail_timeout=30s · upstream 127.0.0.1 เท่านั้น"
+    },
+    {
+      "id": "B12",
+      "title": "สคริปต์วัดคุณภาพ + loadgen แบบ stream + Failover",
+      "size": "M",
+      "depends_on": ["B11"],
+      "skill": "cyolo",
+      "difficulty": 3,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "ai/eval/run_eval.py ส่งตาม ORDER ไป 127.0.0.1:8080 ครั้งละ 4 คำขอ (model voc และ base) เขียน predictions.jsonl และ baseline_predictions.jsonl ตาม schema · loadgen.py ใช้ stream:true + include_usage ยิง N 1–512 วัด ttft_ms · speed_tps · completion_tokens · stream_broken เขียน loadgen_raw.jsonl และ summary.json (ttft_p95_ms · speed_p5_tps · error_rate_pct · capacity) · failover.sh หยุดกลุ่ม GPU 1 ที่วินาที 30 เปิดคืนที่ 90 เขียน failover_timeline.json",
+      "detail": "t_first = chunk แรกที่มีข้อความคำตอบ ไม่นับ chunk เปิดที่ content ว่าง · ทุกคำขอบันทึก request_id และ x_upstream จาก header · ไม่เรียก upstream ตรง · ไม่ส่งรายการชุดวัดผลลับออกนอกเครื่อง"
+    },
+    {
+      "id": "B13",
+      "title": "Live Training Dashboard 1280×720",
+      "size": "S",
+      "depends_on": ["B10"],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "dashboard/index.html",
+      "done": "หน้า 4 ช่อง (Vast.ai instances · nvidia-smi GPU 0/1 · กราฟ train loss จาก train-log.csv และ val macro_f1 · Eval progress x/200 + errors) และนาฬิกา UTC · อ่านข้อมูลผ่าน SSH tunnel ทุก 5 วินาที · capture.py จับภาพ JPEG q70 ทุก 20 วินาที",
+      "detail": "ไม่แสดง API key หรืออีเมล · server.py เล็ก ๆ อ่าน vastai show instances และ nvidia-smi --query-gpu"
+    },
+    {
+      "id": "B14",
+      "title": "รวมระบบ + ทดสอบโหมดจำลอง",
+      "size": "M",
+      "depends_on": ["B04", "B05", "B07", "B10", "B12", "B13"],
+      "skill": "cyolo",
+      "difficulty": 3,
+      "exclusive": true,
+      "output": "INTEGRATION.md",
+      "done": "clone ใหม่ → cp .env.example .env → docker compose up -d --build → /api/health 200 ภายใน 600 s · ชุด 30 บรรทัด [[pos:90]] ได้สถานะครบภายใน 60 s กระจาย 2 upstream · TC-R1..R4 ใน TEST-DATA ได้ผลตรงผ่านเว็บ · unit test ผ่านทั้งหมด · INTEGRATION.md บันทึกผล",
+      "detail": "แก้ไฟล์ของบล็อกอื่นได้เมื่อจำเป็นต่อการรวม · ห้าม commit .env หรือ key"
+    }
+  ]
+}

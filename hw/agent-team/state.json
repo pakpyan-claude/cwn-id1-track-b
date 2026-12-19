@@ -1,0 +1,605 @@
+{
+ "run_id": "20261219-045101-aeko",
+ "mode": "run",
+ "goal": "สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/",
+ "created": "2026-12-19T04:51:01+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B01): โครงโปรเจกต์ docker compose + DB schema\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/docker-compose.yml\nเกณฑ์เสร็จ (done): docker-compose.yml มี 5 service (web, db, nginx, mock-ai-0, mock-ai-1) web พอร์ต 3430 · .env.example ครบตาม DESIGN 7.1 · web/db/schema.sql สร้างตารางตาม ER (รวม mock_attempts) และ seed 4 บัญชี\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 2,
+    "depends_on": [],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 900,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-19T05:02:04+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียนไฟล์ `docker-compose.yml`, `.env.example` และ `web/db/schema.sql` ครับ.",
+   "error": "",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B01.md",
+   "ended": "2026-12-19T05:03:11+07:00",
+   "duration_s": 67.1,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 1,
+   "spec_node": {
+    "id": "B02",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B02): โลโก้ VoiceOfCustomer (วาดด้วยสคริปต์)\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/web/public/logo.png\nเกณฑ์เสร็จ (done): web/public/logo.png เป็น PNG 256×256 พื้นโปร่ง รูปกรอบข้อความแชตกับหน้ายิ้ม เฉย และบึ้ง สไตล์ flat อ่านได้ที่ 32 px สร้างจาก web/public/make_logo.py (Pillow) ที่รันซ้ำได้\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 1,
+    "depends_on": [],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 900,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-19T04:51:07+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "low",
+   "value": "เขียน `web/public/make_logo.py` และสร้าง `web/public/logo.png` ขนาด 256×256 พื้นโปร่งแล้วครับ.",
+   "error": "",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B02.md",
+   "ended": "2026-12-19T04:51:47+07:00",
+   "duration_s": 39.9,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B03",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B03): กติกา R1–R4 · G1–G12 · parseAnswer · BUG_MODE + unit test\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/web/lib/rules.ts\nเกณฑ์เสร็จ (done): statusOf(answer, L) · splitLines() · validateBatch() · parseAnswer() ผ่าน unit test ทุกแถวใน hw/docs/TEST-DATA.md หัวข้อ 1 · 2 · 10 · L นับ code point หลังตัดส่วนนำจำลอง · BUG_MODE=1 ผิดตรง 3 ข้อตาม BUGS-SECRET.md และ BUG_MODE=0 ไม่ผิดเลย\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/voiceofcustomer/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 4,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 1800,
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "max_rounds": 3,
+    "criteria": "statusOf(answer, L) · splitLines() · validateBatch() · parseAnswer() ผ่าน unit test ทุกแถวใน hw/docs/TEST-DATA.md หัวข้อ 1 · 2 · 10 · L นับ code point หลังตัดส่วนนำจำลอง · BUG_MODE=1 ผิดตรง 3 ข้อตาม BUGS-SECRET.md และ BUG_MODE=0 ไม่ผิดเลย",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "error": "",
+   "ended": "2026-12-19T05:12:49+07:00",
+   "value": "ตอนนี้ผลส่งมอบของ B03 เหลือไฟล์เดียวคือ `web/lib/rules.ts` ตามที่ผู้ตรวจขอ ฉันลบ `web/lib/rules.test.mjs` ออกจากโปรเจกต์แล้ว ส่วน `rules.ts` ไม่ได้แก้เพราะตรวจซ้ำแล้วตรงกับ DESIGN §5–6\n\n- **เทสต์:** ย้ายไปไว้นอกโปรเจกต์ที่ `/workspace/.agent-team/20261219-045101-aeko/work/B03/rules.test.mjs` และเปลี่ยนให้ import `rules.ts` ด้วย path เต็ม รัน `node --test` จากที่ใหม่แล้วผ่าน 71/71 ครอบคลุมทุกแถวของ TEST-DATA หัวข้อ 1, 2 และ 10\n- **BUG_MODE:** ลองตั้งค่าจริงตอนรันอีกรอบ\n  - `BUG_MODE=0` ถูกทุกค่าขอบ\n  - `BUG_MODE=1` ผิดแค่ 3 จุดตาม BUGS-SECRET คือ neg 80 ได้ `WARN`, pos/neu 50 ได้ `WARN` และชุดด่วน 5 ข้อความถูกปฏิเสธ ส่วน 79, 81, 49, ด่วน 4 และด่วน 6 ยังได้ผลถูก\n- **ตรวจชนิด:** รอบนี้ไม่ได้รัน `tsc` เพราะเครื่องไม่มี TypeScript ติดตั้งอยู่ ผลที่ผ่านอ้างจากรอบก่อน และเนื้อหา `rules.ts` ไม่ได้เปลี่ยนตั้งแต่นั้น",
+   "started": "2026-12-19T05:03:12+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "rounds": 2,
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B03.md",
+   "duration_s": 576.7,
+   "review": "APPROVED รอบ 2 โดย cyolo1"
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B04",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B04): mock-ai-0/1 แบบ OpenAI + logprobs + NGINX โหมดจำลอง\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/mock-ai/app.py\nเกณฑ์เสร็จ (done): POST /v1/chat/completions ตอบ {\"label\": \"<l>\"} จากส่วนนำ [[l:c]] (ไม่มี = neu 90) พร้อม logprob ln((c+0.5)/100) ให้ parseAnswer ได้ c พอดีทุกค่า 0–100 · รองรับ stream:true + include_usage · poison → 500 ทุกครั้ง · fail2 → 500 สองครั้งแรก · nginx/nginx.conf least_conn + proxy_buffering off + log format hw\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/voiceofcustomer/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T06:27:31+07:00",
+   "value": "เขียน `mock-ai/app.py` สำหรับ mock API และ `nginx/nginx.conf` สำหรับ load balancing, failover, streaming และล็อกตามรูปแบบ `hw`",
+   "started": "2026-12-19T06:24:37+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B04.md",
+   "duration_s": 174.6,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B05",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B05): Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/web/lib/dispatcher.ts\nเกณฑ์เสร็จ (done): worker 8 ตัวหยิบงานด้วย FOR UPDATE SKIP LOCKED · seq ตาม TC-G4-1 ใน TEST-DATA ตรงทุกตำแหน่ง · JSON แปลงไม่ได้นับเป็น attempt ล้มเหลว · ล้ม 3 ครั้ง → ERROR attempts 3 · admitBatch() ตอบ 429 + Retry-After ตามสูตร G6 ที่ P+n 200/201/209\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/voiceofcustomer/app/docker-compose.yml\n- B03 (กติกา R1–R4 · G1–G12 · parseAnswer · BUG_MODE + unit test): /workspace/plans/voiceofcustomer/app/web/lib/rules.ts\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 4,
+    "depends_on": [
+     "B01",
+     "B03"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 1800,
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "max_rounds": 3,
+    "criteria": "worker 8 ตัวหยิบงานด้วย FOR UPDATE SKIP LOCKED · seq ตาม TC-G4-1 ใน TEST-DATA ตรงทุกตำแหน่ง · JSON แปลงไม่ได้นับเป็น attempt ล้มเหลว · ล้ม 3 ครั้ง → ERROR attempts 3 · admitBatch() ตอบ 429 + Retry-After ตามสูตร G6 ที่ P+n 200/201/209",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "error": "",
+   "ended": "2026-12-19T06:23:42+07:00",
+   "value": "I wrote `web/lib/dispatcher.ts`, which is the only file I changed in the project. It passes a strict TypeScript check, and its integration tests pass 17/17 against a real PostgreSQL 16 using the project's `schema.sql` and a fake AI server. I ran the suite 4 times and got the same result every time.\n\nHow it meets each done criterion:\n- **Pickup with SKIP LOCKED:** there are 8 workers. Each one locks the `dispatcher_state` row and picks the next item with `FOR UPDATE SKIP LOCKED`, choosing urgent or normal via `pickNextGroup` from `rules.ts`.\n- **TC-G4-1 seq order:** matches at every position (urgent 4 · normal 1 · urgent 4 · normal 1 · urgent 2 · normal 8). TC-G4-2, G4-3 and G4-4 also pass. In the 30-item test, 8 requests really did run at the same time.\n- **Retries (G5):** a reply that won't parse as JSON counts as a failed attempt. 3 failures give `ERROR` with `attempts` 3, and the server confirms there is no 4th call. `fail2` gives `ALERT` with attempts 3, and normal items finish with attempts 1.\n- **Cap (G6):** `admitBatch()` accepts P+n = 200, returns 429 with `Retry-After: 60` at 201 and `Retry-After: 120` at 209. Nothing is saved when it rejects. Urgent batches are not checked against the cap. When 4 batches arrive at the same moment, only 1 gets in.\n\nThe tests live outside the project in `/workspace/.agent-team/20261219-045101-aeko/work/B05/`, and `README.md` there explains how to rerun them. I removed the temporary PostgreSQL container afterwards.\n\nThings that aren't tested:\n- The 60-second timeout path was never actually triggered.\n- I haven't run it inside Next.js or docker compose yet, because `web/package.json` and the API routes don't exist yet.",
+   "started": "2026-12-19T05:12:50+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "rounds": 1,
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B05.md",
+   "duration_s": 4252.1,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B06",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B06): API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/web/app/api/batches/route.ts\nเกณฑ์เสร็จ (done): ทุก route ใน DESIGN 7.3–7.4 ทำงานและตรวจสิทธิ์ G12 (ไม่มีสิทธิ์ → 403) · /api/health ตอบ {\"status\":\"ok\"} · /api/test/reset และ /api/test/dispatcher ต้องมี X-Test-Key · CSV ตาม G11 · /api/telemetry ไม่ส่งข้อความลูกค้า\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/voiceofcustomer/app/docker-compose.yml\n- B03 (กติกา R1–R4 · G1–G12 · parseAnswer · BUG_MODE + unit test): /workspace/plans/voiceofcustomer/app/web/lib/rules.ts\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B01",
+     "B03"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 3600,
+    "type": "task",
+    "account": "yolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "ended": "2026-12-19T05:20:59+07:00",
+   "value": "ฉันเขียน API ทุก route ของ B06 แล้ว และทดสอบกับ Next.js 16.5.3 กับ Postgres 16 จริงในโฟลเดอร์ทดลอง `/tmp/b06check` ซึ่งอยู่นอกโปรเจกต์ ผ่านทุกข้อ แต่ยังไม่ได้ลองผ่าน `docker compose` ของโปรเจกต์ เพราะยังไม่มี `package.json` และ `Dockerfile`\n\nไฟล์ผลหลักคือ `web/app/api/batches/route.ts` ส่วนหัวไฟล์มีรายการ API ทั้งหมดไว้ให้ B07 อ่าน ไฟล์อื่นที่เขียน (อยู่ใต้ `web/app/api/` ทั้งหมด ไม่ได้แตะไฟล์ของบล็อกอื่น):\n- **ตัวช่วยที่ใช้ร่วม** ใน `_lib/`: `db.ts` (pool และ migration) · `session.ts` (cookie ที่เซ็นไว้) · `http.ts` (ตรวจสิทธิ์ G12 · ตรวจ X-Test-Key · CSV) · `data.ts` (ตรรกะข้อมูลของทุก route)\n- **route**: `health` · `build` · `auth/login` · `auth/logout` · `auth/me` · `results` · `results/[id]` · `results/[id]/override` · `report` · `report/csv` · `telemetry` · `test/reset` · `test/dispatcher`\n\nผลการทดสอบ:\n- type-check และ `next build` ผ่าน\n- ชุดทดสอบ API ผ่าน 68 จาก 68 ข้อ ครอบคลุม:\n  - `/api/health` ตอบ `{\"status\":\"ok\"}` ตรงทุกตัวอักษร\n  - ล็อกอินได้ทั้ง 4 บัญชี ส่วนรหัสผิดได้ 401 และไม่ได้ cookie\n  - G12: ไม่ได้ล็อกอินได้ 401 ส่วนไม่มีสิทธิ์ได้ 403\n  - G1 · G2 · G3 ปฏิเสธแล้วไม่มีแถวใดถูกบันทึก\n  - G6 ที่ P+n = 199 และ 200 รับ ที่ 201 ได้ 429 กับ `Retry-After: 60` ที่ 209 ได้ 120 และชุดด่วนผ่านเพดาน\n  - G8 เหตุผล 9 และ 8 ตัวอักษรถูกปฏิเสธ 10 ตัวอักษรรับ staff และ admin ได้ 403\n  - รายงาน TC-G9-6 ได้ 60.0 และ CSV ตรง TC-G11-1\n  - `/api/telemetry` ไม่มีข้อความลูกค้า และสถานะ up/down ของ upstream ถูกต้อง\n  - `/api/test/reset` และ `/api/test/dispatcher` ไม่มี key หรือ key ผิดได้ 403\n- ส่งชุดละ 30 บรรทัดพร้อมกัน 12 ชุด ระบบรับ 6 ชุดพอดี (180 รายการ) ไม่เกินเพดาน\n\nเรื่องที่บล็อกอื่นต้องรู้:\n- ฉันเขียนการรับชุดตาม G6 (advisory lock และสูตร Retry-After) เองใน `data.ts` เพราะตอนนั้นยังไม่มี `admitBatch()` ใน `dispatcher.ts` ของ B05\n- ยังไม่มีใครเรียกเริ่ม Dispatcher ผู้ที่เขียน `instrumentation.ts` ต้องเป็นคนเรียก",
+   "started": "2026-12-19T05:12:49+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B06.md",
+   "duration_s": 490.3,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B07): หน้าเว็บทั้งหมด + data-testid\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/web/app/submit/page.tsx\nเกณฑ์เสร็จ (done): หน้า /login /submit (textarea submit-text 1 บรรทัด = 1 ข้อความ) /results /report /telemetry มี data-testid และแอตทริบิวต์ครบตาม DESIGN 7.4 · /results ไม่แบ่งหน้า ≥ 300 แถว โหลดใหม่ทุก 1 วินาที แสดงข้อความ label conf_pct · build-stamp ทุกหน้า\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B02 (โลโก้ VoiceOfCustomer (วาดด้วยสคริปต์)): /workspace/plans/voiceofcustomer/app/web/public/logo.png\n- B06 (API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API): /workspace/plans/voiceofcustomer/app/web/app/api/batches/route.ts\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B02",
+     "B06"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 3600,
+    "type": "task",
+    "account": "yolo",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B06"
+   ],
+   "planned": "yolo2",
+   "error": "",
+   "ended": "2026-12-19T06:27:21+07:00",
+   "value": "B07 is done. I didn't need to write new code this run: the earlier B07 run had already written every page. I checked them against DESIGN 7.4, and `next build` (Next 16.5.3) passes. I also tested on a real Postgres 16 and in a browser, and everything meets the done criteria.\n\nThe B07 files, all under `web/app/`:\n- **Main file:** `submit/page.tsx` with `submit/SubmitForm.tsx`. Has `submit-text` (a `<textarea>`, 1 line = 1 message), `submit-urgent`, `submit-send` and `submit-error`.\n- **Login:** `login/page.tsx` and `login/LoginForm.tsx`, with `login-username`, `login-password`, `login-submit` and `login-error`.\n- **Results:** `results/page.tsx` and `results/ResultsTable.tsx`.\n  - Each `result-row` carries every attribute DESIGN 7.4 lists and shows the message, `label` and `conf_pct`.\n  - There is no paging: 366 rows showed on one page. It reloads every 1 second.\n  - Only `reviewer` gets `override-open`; the dialog has `override-status`, `override-reason`, `override-submit` and `override-error`.\n- **Report:** `report/page.tsx` and `report/ReportView.tsx`. Has `report-date` (opens on today, Asia/Bangkok), `report-row` with all its `data-*` attributes, and `report-export-csv`.\n- **Telemetry:** `telemetry/page.tsx` and `telemetry/TelemetryView.tsx`. Has `telemetry-pending`, and each `upstream-row` has `data-upstream`, `data-state` and `data-count`.\n- **Every page:** `layout.tsx`, `page.tsx`, `_lib/page.ts` and `_components/BuildStamp.tsx` put `build-stamp` on every page. A user without access to a page is sent back to `/login`.\n\nWhat the browser test showed:\n- A wrong password shows `login-error`.\n- An urgent batch of 6 lines shows the G3 message in `submit-error`.\n- After a successful send the page goes to `/results`, and a new batch appears there within 1 second without a manual reload.\n- `<img onerror>` typed as a message shows as plain text and does not run.",
+   "started": "2026-12-19T06:24:37+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B07.md",
+   "duration_s": 164.5,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B08): เลือก LoRA/QLoRA · rank · epoch · 1 หรือ 2 GPU\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nให้ตอบเป็นเนื้อหาของ ai/train/DECISION.md ทั้งหมดในคำตอบ (ไม่ต้องเขียนไฟล์ ระบบเก็บคำตอบที่ชนะไว้ให้บล็อกถัดไป)\nเกณฑ์เสร็จ (done): เลือก method (lora/qlora) · lora_rank · learning_rate · epochs · batch · 1 GPU หรือ DDP 2 GPU ให้เทรน Qwen3-4B-Instruct-2507 บน 8,000 ข้อความ (≤ 500 ตัวอักษร) จบใน 45 นาทีบน GPU 24 GB และคาดว่า macro_f1 ≥ 0.450 · พร้อมเหตุผลเชิงตัวเลข\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 900,
+    "type": "debate",
+    "accounts": [
+     "yolo",
+     "cyolo"
+    ],
+    "judge": "any",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "started": "2026-12-19T04:51:07+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "judge": {
+    "account": "yolo2",
+    "verdict": {
+     "winner": "A",
+     "answer": "# ai/train/DECISION.md — วิธีเทรน LoRA ของ VoiceOfCustomer (B08)\n\n> แทร็ก B ข้อ 2 · ป้ายเครื่อง `hw-1b-m8nn37` · SEED `368965357` · โมเดลตั้งต้น `Qwen/Qwen3-4B-Instruct-2507`\n> ตัวเลขในส่วนข้อมูลวัดจริงแล้ว: ใช้ `tokenizer.json` ของโมเดลและ parquet ของ `pythainlp/wisesight_sentiment` แล้วสุ่มแถวด้วยสูตรใน PROBLEM.md §2 ส่วนตัวเลขด้านเวลาและหน่วยความจำเป็นค่าประมาณ ซึ่งยังต้องยืนยันด้วย smoke test ตามหัวข้อ 6\n\n## 1. ข้อสรุป (ค่าที่จะใส่ใน `train-config.json`)\n\n| ช่อง | ค่า | หมายเหตุ |\n|---|---|---|\n| `method` | **`lora`** (base เป็น bf16 ไม่ quantize) | |\n| `lora_rank` | **16** | `lora_alpha` 32 · `lora_dropout` 0.0 · target = `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` |\n| `learning_rate` | **2e-4** | cosine · `warmup_steps` 25 (5%) · AdamW (fused) · weight_decay 0 · `max_grad_norm` 1.0 |\n| `epochs` | **2** | ประเมิน val ทุกจบ epoch แล้วเลือก checkpoint ที่ดีที่สุด (`selected_checkpoint`) |\n| `batch_size` | **32** (global) | 16 ต่อ GPU × 2 GPU × grad_accum 1 → 250 step ต่อ epoch · รวม **500 optimizer step** |\n| `gpus` | **2** (DDP ด้วย `torchrun --nproc_per_node 2`) | |\n| อื่น ๆ | bf16 · gradient checkpointing (`use_reentrant=False`) · `group_by_length=True` · `max_seq_len` 512 · คิด loss เฉพาะ token ของคำตอบ · seed 368965357 ทุกไลบรารี | |\n\nคาดว่าช่วง `train` ใช้เวลา **≈ 28 นาทีในกรณีแย่สุด (2× RTX 3090)** และ ≈ 13–15 นาทีบน 4090/5090 ส่วน val `macro_f1` คาดไว้ **0.55–0.65** ซึ่งเกินเป้า 0.450\n\n## 2. ข้อมูล (วัดจริง)\n\n| | train 8,000 | val 800 |\n|---|---|---|\n| การกระจายของ label | neu 4,443 (55.5%) · neg 2,002 (25.0%) · pos 1,387 (17.3%) · **q 168 (2.1%)** | neu 426 · neg 218 · pos 145 · q 11 |\n| จำนวนตัวอักษรหลังตัด 500 | mean 82.6 · p50 39 · p95 324 · ข้อความที่ถูกตัด 187 | mean 85.7 · ถูกตัด 23 |\n| token ของข้อความผู้ใช้ | mean 47.6 · p95 183 · max 354 (**1.73 ตัวอักษรต่อ token**) | mean 49.6 · max 348 |\n| token ทั้งลำดับ (chat template + system prompt 87 token + คำตอบ) | mean **156.2** · p95 291 · **max 463** · รวม **1,249,281 token ต่อ epoch** | mean 158.2 · รวม 126,528 |\n\n- รูปคำตอบ `{\"label\": \"X\"}` แตกเป็น token ได้ `{\"` `label` `\":` `Ġ\"` **`pos` / `ne`+`u` / `neg` / `q`** `\"}`\n  - token แรกของ label ทั้ง 4 แบบไม่ซ้ำกัน จึงทำนายได้ใน forward เดียว (ดูหัวข้อ 5)\n  - `neu` เป็น 2 token ดังนั้น `conf_pct` ของ neu ต้องคิดจากผลรวม logprob ของ 2 token\n- token ส่วนที่ไม่ใช่ system prompt เฉลี่ย ≈ 69 ต่อข้อความ จึงได้สูตร **token ต่อ epoch ≈ 8,000 × (69 + S)** เมื่อ S คือความยาว system prompt\n  - system prompt ทดลองที่ใช้วัดยาว 87 token ซึ่งคิดเป็น 56% ของ token ทั้งหมด\n  - **ความยาวของ prompt จึงเป็นตัวกำหนดเวลาเทรนตัวหลัก** และต้องคุมให้ **S ≤ 150 token**\n- `max_seq_len` 512 ครอบคลุมทุกแถว (max 463) โดยไม่ต้องตัดเพิ่ม\n\n## 3. เหตุผลที่เลือก LoRA bf16 แทน QLoRA\n\n| เรื่อง | LoRA bf16 | QLoRA NF4 |\n|---|---|---|\n| น้ำหนัก base บน GPU | 4.02B × 2 B = **8.05 GB** | ≈ 2.4 GB |\n| peak ต่อ GPU (micro 16, GC) | ≈ **13 GB** ในกรณีแย่สุด (หัวข้อ 4.3) เหลือ ≥ 10 GB จาก 24 GB | ≈ 8 GB |\n| ความเร็ว | 1.0× | ช้าลง ≈ 1.3–1.6× จากการ dequantize ทุกครั้งที่ forward, recompute และ backward |\n| เวลาบน 3090 DDP 2 epoch | ≈ 25 นาที | ≈ 33–40 นาที ซึ่งชิดเพดาน 45 นาที |\n| ตรงกับตอน serving | **ตรง**: vLLM เปิด base เป็น bf16 แล้วใส่ `--lora-modules voc=…` | adapter ถูกเทรนบน base ที่ถูก quantize แต่ไปใช้กับ base bf16 จึงเกิดความต่าง |\n| ความเสี่ยงตอนติดตั้ง | ไม่มี | ต้องใช้ `bitsandbytes` คู่กับ torch และ transformers 5 ที่ `pip install vllm` ดึงมา |\n\nQLoRA ช่วยแค่เรื่องหน่วยความจำ ซึ่งงานนี้มีพออยู่แล้ว แต่ต้องแลกกับเวลาและความต่างตอน serve จึง**ไม่คุ้ม**\n\n## 4. งบเวลาและหน่วยความจำ\n\n### 4.1 FLOPs\n\n- พารามิเตอร์ที่ใช้คูณเมทริกซ์ (ไม่รวม lm_head) คิดได้ดังนี้\n  - attention ต่อชั้น = 2560·4096·2 + 2560·1024·2 = 26.2M\n  - MLP ต่อชั้น = 3·2560·9728 = 74.7M\n  - รวม 36 ชั้น = **N = 3.63B**\n- **คิด lm_head เฉพาะตำแหน่งที่มี label** (ประมาณ 7 token ต่อข้อความ) จึงตัด logits ขนาด 151,936 × ทุกตำแหน่งออก\n  - ประหยัดได้ประมาณ 10% ของ FLOPs (lm_head 389M จาก 4.02B)\n  - ประหยัด activation ได้ประมาณ 2 MB ต่อ token\n- base ถูก freeze จึงไม่ต้องคิด gradient ของน้ำหนัก base: backward = 2N ต่อ token, forward = 2N และ recompute จาก GC = 2N รวม **6N = 2.18e10 FLOPs ต่อ token**\n- ส่วนที่ LoRA r=16 เพิ่มขึ้นประมาณ 6 × 33M ≈ 0.2e9 ต่อ token (+1%) จึงไม่นับ\n- token ต่อ epoch = 1.249M × 1.10 (padding เมื่อใช้ `group_by_length`) = **1.37M** ดังนั้น 2 epoch = 2.74M token × 2.18e10 = **6.0e16 FLOPs**\n\n### 4.2 เวลา (สมมติ MFU 30% · DDP ได้ประสิทธิภาพ 1.85 จาก 2.0)\n\n| GPU 24 GB+ | bf16 dense peak | 1 GPU, 2 epoch | **DDP 2 GPU, 2 epoch** |\n|---|---|---|---|\n| RTX 3090 | 71 TFLOPS | 46.9 นาที ✗ (เกิน 45) | **25.3 นาที** |\n| RTX 4090 | 165 TFLOPS | 20.2 นาที | **10.9 นาที** |\n| RTX 5090 | 209 TFLOPS | 15.9 นาที | **8.6 นาที** |\n\nส่วนเวลาที่ต้องบวกเพิ่มในช่วง `train`:\n\n- โหลดน้ำหนัก 8 GB จากดิสก์ไปทั้ง 2 GPU ≈ 1.5 นาที (ต้องดาวน์โหลดโมเดลไว้ก่อนในช่วง `setup`)\n- val 2 ครั้ง:\n  - FLOPs = 126.5k token × 2N = 9.2e14 ต่อครั้ง\n  - แบ่ง 2 GPU แล้วใช้ ≈ 25 วินาทีต่อครั้งบน 3090\n- บันทึก adapter 2 ครั้ง ≈ 10 วินาที\n\n**รวมกรณีแย่สุด (3090): ≈ 25.3 + 1.5 + 1 + 0.5 ≈ 28 นาที**\n\n- ถ้า MFU ได้จริงเพียง 22% เวลาจะเป็น ≈ 37 นาที ซึ่งยังไม่เกิน 45\n- ถ้าเทรน 1 GPU บน 3090 จะเกินงบตั้งแต่ MFU 30% แล้ว นี่จึง**เป็นเหตุผลหลักที่เลือก DDP 2 GPU**\n- เครื่องเช่ามี 2 GPU อยู่แล้วและจ่ายเงินทั้ง 2 ใบ การใช้ทั้งคู่จึงไม่เพิ่มค่าใช้จ่าย\n- ตัวอย่างของผู้สอน (BeanDoctor) ก็ใช้ DDP 2 GPU\n\nภาระการสื่อสารของ DDP มีเพียง gradient ของ LoRA: 33.0M × 4 B = 132 MB ต่อ step\n\n- ส่งผ่าน PCIe ด้วย ring all-reduce ที่ ≈ 10 GB/s ใช้ ≈ 26 ms\n- แต่ละ step ใช้เวลาคำนวณ ≈ 3 วินาทีบน 3090 ดังนั้น overhead < 1% และยังทำซ้อนไปกับ backward ได้\n\n### 4.3 หน่วยความจำต่อ GPU (micro-batch 16, batch แย่สุด 16 × 463 = 7.4k token)\n\n| ส่วน | GB |\n|---|---|\n| น้ำหนัก base bf16 | 8.05 |\n| พารามิเตอร์ LoRA fp32 + grad + Adam m, v (33.0M × 16 B) | 0.53 |\n| checkpoint ของ GC ที่ขอบแต่ละชั้น (7.4k × 2560 × 2 B × 36) | 1.37 |\n| activation ของ 1 ชั้นตอน recompute (≈ 190 KB ต่อ token) | 1.40 |\n| logits เฉพาะตำแหน่งที่มี label | 0.17 |\n| CUDA context และ allocator | ≈ 1.5 |\n| **peak** | **≈ 13** (batch เฉลี่ยใช้ ≈ 11) |\n\nทำไมต้องเปิด GC: ถ้าไม่เปิดจะใช้ activation ≈ 6.8 MB ต่อ token\n\n- micro 16 กรณีแย่สุดต้องใช้ ≈ 50 GB จึง OOM แน่นอน\n- micro 4 ใช้ ≈ 12.6 GB รวมทั้งหมดแล้ว ≈ 22.7 GB ซึ่งเสี่ยง OOM บนการ์ด 24 GB\n- จึงยอมจ่ายเวลาเพิ่ม 50% แลกกับการไม่ OOM แน่นอนบนการ์ด 24 GB ทุกรุ่น\n\nทำไมตั้ง `lora_dropout` = 0: PEFT สำเนา input ของทุก linear เมื่อใช้ dropout ทำให้ activation ที่ไม่มี GC เพิ่มขึ้น ≈ 40% และข้อมูล 2 epoch × 8,000 ข้อความก็เสี่ยง overfit ต่ำอยู่แล้ว\n\n## 5. เหตุผลของ hyperparameter และคุณภาพที่คาด\n\n**rank 16 / alpha 32**\n\n- จำนวนพารามิเตอร์ที่เทรนได้ = Σ r·(in+out) ต่อชั้น = 917,504 × 36 = **33.0M (0.82% ของ 4.02B)**\n- adapter ขนาด ≈ 66 MB เมื่อเก็บเป็น bf16\n- งานนี้จำแนก 4 คลาส ซึ่ง intrinsic rank ต่ำ ตามรายงาน LoRA ค่า r 8–16 ก็อิ่มตัวแล้ว\n- vLLM ตั้ง `--max-lora-rank` เป็น **16** โดยปริยาย r=16 จึงใช้กับ B11 ได้โดยไม่ต้องเพิ่ม flag และไม่ต้องกันหน่วยความจำ LoRA เพิ่ม\n- ถ้าใช้ r=32 จะต้องแก้ทั้ง serve และ train แต่ไม่ได้ประโยชน์ที่วัดได้กับข้อมูลขนาดนี้\n\n**ใส่ LoRA ทุก linear ยกเว้น embedding และ lm_head**: embedding กับ lm_head ผูกกัน (`tie_word_embeddings=true`) และ LoRA ที่ lm_head ทำให้ vLLM ยุ่งยาก\n\n**lr 2e-4 · batch 32 · 500 step**\n\n- ใช้ค่ามาตรฐานของ LoRA ที่ alpha/r = 2 (QLoRA paper ใช้ 2e-4 กับ batch 16 ในโมเดลขนาด 7–13B)\n- ถ้าใช้ 1e-4 กับ 500 step เสี่ยง underfit ส่วน ≥ 3e-4 เสี่ยง loss กระโดดช่วงต้น\n- warmup 25 step ต้องตั้งด้วย `warmup_steps` ไม่ใช้ `warmup_ratio` เพราะ HOMEWORK ระบุว่า transformers 5 ต้องใช้แบบนี้\n\n**2 epoch**\n\n- รวมเป็น 16,000 sample-view\n- SFT สำหรับงานจำแนกของ LLM มักได้ val ดีที่สุดใน epoch ที่ 1–2 และเริ่ม overfit ตั้งแต่ epoch ที่ 3\n- เวลาที่เหลือในงบ (≥ 17 นาทีบน 3090) เก็บไว้รองรับความผิดพลาดของตัวเลข MFU แทนการเพิ่มเป็น epoch ที่ 3\n- เลือก checkpoint ระหว่าง epoch 1 กับ 2 ด้วย val `macro_f1` ถ้าเท่ากันให้ดู val_loss ที่ต่ำกว่า\n\n**คิด loss เฉพาะคำตอบ** (`{\"label\": \"X\"}<|im_end|>`): สัญญาณการเรียนรู้อยู่ที่ token ของ label ส่วน loss ของ prompt จะเจือจาง gradient และเปลือง logits\n\n**ไม่ถ่วงน้ำหนักหรือ oversample คลาส q** (168 แถว)\n\n- ข้อความคำถามภาษาไทยมีตัวบ่งชี้ทางคำชัดเจน เช่น ไหม, มั้ย, ยังไง, กี่, ?\n- การ oversample เสี่ยงให้ข้อความ neu ที่มีคำว่า \"ไหม\" ถูกทาย q ผิด\n- ต้องดู F1 ของ q แยกใน val-log หรือ COMPARE\n\n**val_metric ระหว่างเทรน**\n\n- forward 1 ครั้งต่อข้อความด้วยคำตอบเฉลย ได้ทั้ง `val_loss` (loss ของคำตอบ) และคำทำนาย ซึ่งคือ argmax เต็ม vocab ที่ตำแหน่ง token แรกของ label\n  - map: `pos`→pos · `ne`→neu · `neg`→neg · `q`→q · token อื่นนับเป็นตอบผิด\n- เพราะเป็น causal ตำแหน่งนั้นเห็นแค่ prefix `{\"label\": \"` ผลจึงเท่ากับ greedy decode เมื่อโมเดลตอบตามรูปแบบ\n- ตัวเลขทางการของ M3 ยังวัดด้วย vLLM แบบ greedy (`temperature=0`, `max_tokens=16`) ตามเดิม\n\n**macro_f1 ที่คาด**\n\n- อ้างอิงจากงานตีพิมพ์ (ยังต้องตรวจสอบ): encoder ภาษาไทยที่ fine-tune บน wisesight เต็ม 21.6k ได้ micro-F1 ≈ 0.70–0.76 และ macro-F1 ≈ 0.55–0.62 (กลุ่ม WangchanBERTa และ XLM-R)\n- Qwen3-4B + LoRA บน 8k แถว (37% ของข้อมูล) คาดว่าได้ **val macro_f1 0.55–0.65**\n- กรณีแย่สุดสมมติ pos 0.55 · neu 0.75 · neg 0.60 · q 0.00 ได้ 0.475 ซึ่งยังผ่าน 0.450\n  - เป้า 0.450 จะพลาดก็ต่อเมื่อ q F1 = 0 **และ** ค่าเฉลี่ยของ 3 คลาสที่เหลือ < 0.60\n- ชุดลับ 200 ข้อความมี q แค่ ≈ 4 ข้อความ (57/2671 × 200) ทำให้ macro_f1 ของชุดลับแกว่งได้ ±0.04–0.05\n- **เกณฑ์รับ: val macro_f1 ≥ 0.55** เพื่อให้มีระยะ ≈ 2σ เหนือ 0.450\n- Baseline zero-shot คาดว่าได้ ≈ 0.35–0.50 เพราะสับสน neu (โฆษณาและข่าว) จึงน่าจะได้ส่วนต่าง ≥ 0.030 ตาม NFR-05 โดยไม่ยาก\n\n## 6. ข้อกำหนดสำหรับ B09/B10 (ต้องทำตาม ไม่เช่นนั้นงบเวลาในหัวข้อ 4 ใช้ไม่ได้)\n\n1. ทุกช่วงของงาน\n   - `results/train/prompt.md`: system prompt ต้องไม่เกิน **150 token** และคำตอบต้องเป็น `{\"label\": \"<pos|neu|neg|q>\"}` เป๊ะ ไม่ห่อด้วย code fence\n   - ถ้า S = 300 จะได้ 8,000 × 369 ≈ 2.95M token ต่อ epoch ทำให้ 3090 DDP ใช้ ≈ 55 นาที ซึ่งเกินงบ\n2. ช่วง `setup` (ยังไม่นับเวลา)\n   - ดาวน์โหลดโมเดลลง HF cache แล้วตรวจ `torch.cuda.device_count()==2`\n   - รัน **smoke test**: `torchrun` 2 GPU, batch ยาวสุด 16 × 463 token, 20 step\n   - เกณฑ์ผ่าน: peak memory ≤ 20 GB และ ETA = (s/step × 500) + 3 นาที ≤ **40 นาที**\n3. `train.py` (เทรน)\n   - `torchrun --nproc_per_node 2` และโหลดโมเดลด้วย `device_map={\"\": local_rank}` (ห้ามใช้ `\"auto\"`)\n   - `ddp_find_unused_parameters=False`\n   - `gradient_checkpointing_kwargs={\"use_reentrant\": False}` คู่กับ `model.enable_input_require_grads()`\n   - `group_by_length=True`\n   - `set_seed(368965357)` และตั้ง `data_seed` ด้วยค่าเดียวกัน\n   - เก็บ adapter ของแต่ละ epoch\n4. `train.py` (loss)\n   - ใช้ `compute_loss` แบบกำหนดเอง: เรียก `base.model(...)` ให้ได้ `last_hidden_state` แล้วเลือกเฉพาะตำแหน่งที่ `labels != -100` (หลัง shift) ก่อนส่งเข้า `lm_head`\n5. `train.py` (ตัวกันเวลา): ใส่ **TimeLimitCallback** ที่หยุดเมื่อช่วง train ผ่านไป 40 นาที แล้วบันทึกและวัด val ทันที เพื่อให้ไม่เกิน 45 นาทีแม้ประเมิน MFU ผิด\n6. Log\n   - `train-log.csv` เขียนเฉพาะ rank 0 ทุก optimizer step และใช้ `torch.cuda.max_memory_allocated` เป็น `gpu_mem_mb`\n   - `val-log.csv` เขียน 1 แถวต่อ epoch\n7. แผนสำรองถ้า DDP หรือ NCCL ค้างบนการ์ด GeForce\n   - ลอง `NCCL_P2P_DISABLE=1` ก่อน\n   - ถ้ายังไม่ได้ ให้เทรน 1 GPU ด้วย micro 16 × accum 2 (global 32 เท่าเดิม) และตั้ง `gpus: 1`\n   - บน 4090/5090 ใช้ ≈ 16–20 นาที บน 3090 ตัวกันเวลา 40 นาทีจะหยุดที่ ≈ 1.7 epoch แล้วเลือก checkpoint ตาม val ตามปกติ\n\n## 7. ตัวอย่าง `train-config.json`\n\n```json\n{\n  \"tag\": \"hw-1b-m8nn37\",\n  \"base_model\": \"Qwen/Qwen3-4B-Instruct-2507\",\n  \"method\": \"lora\",\n  \"seed\": 368965357,\n  \"epochs\": 2,\n  \"batch_size\": 32,\n  \"per_device_batch_size\": 16,\n  \"grad_accum\": 1,\n  \"learning_rate\": 0.0002,\n  \"lr_scheduler\": \"cosine\",\n  \"warmup_steps\": 25,\n  \"lora_rank\": 16,\n  \"lora_alpha\": 32,\n  \"lora_dropout\": 0.0,\n  \"target_modules\": [\"q_proj\",\"k_proj\",\"v_proj\",\"o_proj\",\"gate_proj\",\"up_proj\",\"down_proj\"],\n  \"max_seq_len\": 512,\n  \"gradient_checkpointing\": true,\n  \"gpus\": 2,\n  \"selected_checkpoint\": \"<epoch ที่ val macro_f1 สูงสุด เช่น checkpoint-500>\"\n}\n```\n",
+     "reason": "ผมอ่านคำตอบทั้งสองแล้ว และเช็กตัวเลขสำคัญของ A ด้วยมือ ซึ่งถูกต้องทั้งหมด ได้แก่ (1) โครงสร้าง Qwen3-4B: hidden 2560 · 36 ชั้น · q 4096 · kv 1024 · MLP 9728 ได้ N≈3.63B (2) จำนวนพารามิเตอร์ LoRA r=16 ครบ 7 proj = 917,504 ต่อชั้น × 36 = 33.0M (3) ค่าปริยาย --max-lora-rank ของ vLLM = 16 และ tie_word_embeddings=true (4) งบ FLOPs 6N×2.74M token = 6.0e16 บน 2×3090 ที่ MFU 30% ได้ ≈25 นาที เมื่อรวมโหลดโมเดล val และบันทึกแล้ว ≈28 นาที ถ้า MFU ตกเหลือ 22% ยังได้ ≈37 นาที ต่ำกว่า 45 นาที A ยังมี TimeLimitCallback 40 นาทีกันเวลาเกิน มี smoke test และใช้ข้อมูล token ที่วัดจริง (mean 156 · max 463) ประเมินหน่วยความจำได้ ≈13 GB ต่อ GPU ส่วน macro_f1 ≥0.450 มีเหตุผลรองรับด้วยกรณีแย่สุด 0.475 แม้ q F1=0 สำหรับ B เป็นแค่การหารจำนวน step ไม่มีการประมาณ throughput จริง ผมคำนวณให้เอง: 32 ตัวอย่าง × ~156 token ต่อ step แบ่ง 2 GPU ใช้ ≈5.4e13 FLOPs ต่อ GPU ต่อ step บน 3090 ที่ MFU 30% ได้ ≈2.6 s/step และ QLoRA ช้ากว่า 1.3–1.6× จึงเป็น ≈3.4–4.1 s/step × 750 step = 43–51 นาที ซึ่งเกินหรือชิดงบ 45 นาที ทั้งที่ B ตั้งเป้า ≤3.0 s/step เอง นอกจากนี้ B ไม่บอกว่าเลือก QLoRA ทำไม (หน่วยความจำ bf16 ก็พออยู่แล้ว) และไม่พูดถึงความต่างระหว่าง base ที่เทรนแบบ NF4 กับ base bf16 ตอน serve ใน vLLM ตั้ง max_seq_len 768 ทั้งที่ข้อมูลยาวสุด 463 token และใช้ class weighting โดยไม่มีตัวเลขรองรับ ข้อสรุปของทั้งสองคำตอบตรงกันแค่ rank 16 · lr 2e-4 · batch 32 · DDP 2 GPU ส่วน epoch และ method ของ A ปลอดภัยกว่าและมีเหตุผลเชิงตัวเลขครบตามเกณฑ์ done จึงเลือก A คำตอบที่ส่งคือเนื้อหาของ A ทั้งฉบับ (แก้แค่การอ้างอิงหัวข้อในตารางหัวข้อ 3 จาก 4.2 เป็น 4.3 ให้ถูก) ผมไม่ได้เขียนไฟล์ใด ระบบจะเก็บคำตอบนี้เป็น ai/train/DECISION.md"
+    }
+   },
+   "value": "# ai/train/DECISION.md — วิธีเทรน LoRA ของ VoiceOfCustomer (B08)\n\n> แทร็ก B ข้อ 2 · ป้ายเครื่อง `hw-1b-m8nn37` · SEED `368965357` · โมเดลตั้งต้น `Qwen/Qwen3-4B-Instruct-2507`\n> ตัวเลขในส่วนข้อมูลวัดจริงแล้ว: ใช้ `tokenizer.json` ของโมเดลและ parquet ของ `pythainlp/wisesight_sentiment` แล้วสุ่มแถวด้วยสูตรใน PROBLEM.md §2 ส่วนตัวเลขด้านเวลาและหน่วยความจำเป็นค่าประมาณ ซึ่งยังต้องยืนยันด้วย smoke test ตามหัวข้อ 6\n\n## 1. ข้อสรุป (ค่าที่จะใส่ใน `train-config.json`)\n\n| ช่อง | ค่า | หมายเหตุ |\n|---|---|---|\n| `method` | **`lora`** (base เป็น bf16 ไม่ quantize) | |\n| `lora_rank` | **16** | `lora_alpha` 32 · `lora_dropout` 0.0 · target = `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` |\n| `learning_rate` | **2e-4** | cosine · `warmup_steps` 25 (5%) · AdamW (fused) · weight_decay 0 · `max_grad_norm` 1.0 |\n| `epochs` | **2** | ประเมิน val ทุกจบ epoch แล้วเลือก checkpoint ที่ดีที่สุด (`selected_checkpoint`) |\n| `batch_size` | **32** (global) | 16 ต่อ GPU × 2 GPU × grad_accum 1 → 250 step ต่อ epoch · รวม **500 optimizer step** |\n| `gpus` | **2** (DDP ด้วย `torchrun --nproc_per_node 2`) | |\n| อื่น ๆ | bf16 · gradient checkpointing (`use_reentrant=False`) · `group_by_length=True` · `max_seq_len` 512 · คิด loss เฉพาะ token ของคำตอบ · seed 368965357 ทุกไลบรารี | |\n\nคาดว่าช่วง `train` ใช้เวลา **≈ 28 นาทีในกรณีแย่สุด (2× RTX 3090)** และ ≈ 13–15 นาทีบน 4090/5090 ส่วน val `macro_f1` คาดไว้ **0.55–0.65** ซึ่งเกินเป้า 0.450\n\n## 2. ข้อมูล (วัดจริง)\n\n| | train 8,000 | val 800 |\n|---|---|---|\n| การกระจายของ label | neu 4,443 (55.5%) · neg 2,002 (25.0%) · pos 1,387 (17.3%) · **q 168 (2.1%)** | neu 426 · neg 218 · pos 145 · q 11 |\n| จำนวนตัวอักษรหลังตัด 500 | mean 82.6 · p50 39 · p95 324 · ข้อความที่ถูกตัด 187 | mean 85.7 · ถูกตัด 23 |\n| token ของข้อความผู้ใช้ | mean 47.6 · p95 183 · max 354 (**1.73 ตัวอักษรต่อ token**) | mean 49.6 · max 348 |\n| token ทั้งลำดับ (chat template + system prompt 87 token + คำตอบ) | mean **156.2** · p95 291 · **max 463** · รวม **1,249,281 token ต่อ epoch** | mean 158.2 · รวม 126,528 |\n\n- รูปคำตอบ `{\"label\": \"X\"}` แตกเป็น token ได้ `{\"` `label` `\":` `Ġ\"` **`pos` / `ne`+`u` / `neg` / `q`** `\"}`\n  - token แรกของ label ทั้ง 4 แบบไม่ซ้ำกัน จึงทำนายได้ใน forward เดียว (ดูหัวข้อ 5)\n  - `neu` เป็น 2 token ดังนั้น `conf_pct` ของ neu ต้องคิดจากผลรวม logprob ของ 2 token\n- token ส่วนที่ไม่ใช่ system prompt เฉลี่ย ≈ 69 ต่อข้อความ จึงได้สูตร **token ต่อ epoch ≈ 8,000 × (69 + S)** เมื่อ S คือความยาว system prompt\n  - system prompt ทดลองที่ใช้วัดยาว 87 token ซึ่งคิดเป็น 56% ของ token ทั้งหมด\n  - **ความยาวของ prompt จึงเป็นตัวกำหนดเวลาเทรนตัวหลัก** และต้องคุมให้ **S ≤ 150 token**\n- `max_seq_len` 512 ครอบคลุมทุกแถว (max 463) โดยไม่ต้องตัดเพิ่ม\n\n## 3. เหตุผลที่เลือก LoRA bf16 แทน QLoRA\n\n| เรื่อง | LoRA bf16 | QLoRA NF4 |\n|---|---|---|\n| น้ำหนัก base บน GPU | 4.02B × 2 B = **8.05 GB** | ≈ 2.4 GB |\n| peak ต่อ GPU (micro 16, GC) | ≈ **13 GB** ในกรณีแย่สุด (หัวข้อ 4.3) เหลือ ≥ 10 GB จาก 24 GB | ≈ 8 GB |\n| ความเร็ว | 1.0× | ช้าลง ≈ 1.3–1.6× จากการ dequantize ทุกครั้งที่ forward, recompute และ backward |\n| เวลาบน 3090 DDP 2 epoch | ≈ 25 นาที | ≈ 33–40 นาที ซึ่งชิดเพดาน 45 นาที |\n| ตรงกับตอน serving | **ตรง**: vLLM เปิด base เป็น bf16 แล้วใส่ `--lora-modules voc=…` | adapter ถูกเทรนบน base ที่ถูก quantize แต่ไปใช้กับ base bf16 จึงเกิดความต่าง |\n| ความเสี่ยงตอนติดตั้ง | ไม่มี | ต้องใช้ `bitsandbytes` คู่กับ torch และ transformers 5 ที่ `pip install vllm` ดึงมา |\n\nQLoRA ช่วยแค่เรื่องหน่วยความจำ ซึ่งงานนี้มีพออยู่แล้ว แต่ต้องแลกกับเวลาและความต่างตอน serve จึง**ไม่คุ้ม**\n\n## 4. งบเวลาและหน่วยความจำ\n\n### 4.1 FLOPs\n\n- พารามิเตอร์ที่ใช้คูณเมทริกซ์ (ไม่รวม lm_head) คิดได้ดังนี้\n  - attention ต่อชั้น = 2560·4096·2 + 2560·1024·2 = 26.2M\n  - MLP ต่อชั้น = 3·2560·9728 = 74.7M\n  - รวม 36 ชั้น = **N = 3.63B**\n- **คิด lm_head เฉพาะตำแหน่งที่มี label** (ประมาณ 7 token ต่อข้อความ) จึงตัด logits ขนาด 151,936 × ทุกตำแหน่งออก\n  - ประหยัดได้ประมาณ 10% ของ FLOPs (lm_head 389M จาก 4.02B)\n  - ประหยัด activation ได้ประมาณ 2 MB ต่อ token\n- base ถูก freeze จึงไม่ต้องคิด gradient ของน้ำหนัก base: backward = 2N ต่อ token, forward = 2N และ recompute จาก GC = 2N รวม **6N = 2.18e10 FLOPs ต่อ token**\n- ส่วนที่ LoRA r=16 เพิ่มขึ้นประมาณ 6 × 33M ≈ 0.2e9 ต่อ token (+1%) จึงไม่นับ\n- token ต่อ epoch = 1.249M × 1.10 (padding เมื่อใช้ `group_by_length`) = **1.37M** ดังนั้น 2 epoch = 2.74M token × 2.18e10 = **6.0e16 FLOPs**\n\n### 4.2 เวลา (สมมติ MFU 30% · DDP ได้ประสิทธิภาพ 1.85 จาก 2.0)\n\n| GPU 24 GB+ | bf16 dense peak | 1 GPU, 2 epoch | **DDP 2 GPU, 2 epoch** |\n|---|---|---|---|\n| RTX 3090 | 71 TFLOPS | 46.9 นาที ✗ (เกิน 45) | **25.3 นาที** |\n| RTX 4090 | 165 TFLOPS | 20.2 นาที | **10.9 นาที** |\n| RTX 5090 | 209 TFLOPS | 15.9 นาที | **8.6 นาที** |\n\nส่วนเวลาที่ต้องบวกเพิ่มในช่วง `train`:\n\n- โหลดน้ำหนัก 8 GB จากดิสก์ไปทั้ง 2 GPU ≈ 1.5 นาที (ต้องดาวน์โหลดโมเดลไว้ก่อนในช่วง `setup`)\n- val 2 ครั้ง:\n  - FLOPs = 126.5k token × 2N = 9.2e14 ต่อครั้ง\n  - แบ่ง 2 GPU แล้วใช้ ≈ 25 วินาทีต่อครั้งบน 3090\n- บันทึก adapter 2 ครั้ง ≈ 10 วินาที\n\n**รวมกรณีแย่สุด (3090): ≈ 25.3 + 1.5 + 1 + 0.5 ≈ 28 นาที**\n\n- ถ้า MFU ได้จริงเพียง 22% เวลาจะเป็น ≈ 37 นาที ซึ่งยังไม่เกิน 45\n- ถ้าเทรน 1 GPU บน 3090 จะเกินงบตั้งแต่ MFU 30% แล้ว นี่จึง**เป็นเหตุผลหลักที่เลือก DDP 2 GPU**\n- เครื่องเช่ามี 2 GPU อยู่แล้วและจ่ายเงินทั้ง 2 ใบ การใช้ทั้งคู่จึงไม่เพิ่มค่าใช้จ่าย\n- ตัวอย่างของผู้สอน (BeanDoctor) ก็ใช้ DDP 2 GPU\n\nภาระการสื่อสารของ DDP มีเพียง gradient ของ LoRA: 33.0M × 4 B = 132 MB ต่อ step\n\n- ส่งผ่าน PCIe ด้วย ring all-reduce ที่ ≈ 10 GB/s ใช้ ≈ 26 ms\n- แต่ละ step ใช้เวลาคำนวณ ≈ 3 วินาทีบน 3090 ดังนั้น overhead < 1% และยังทำซ้อนไปกับ backward ได้\n\n### 4.3 หน่วยความจำต่อ GPU (micro-batch 16, batch แย่สุด 16 × 463 = 7.4k token)\n\n| ส่วน | GB |\n|---|---|\n| น้ำหนัก base bf16 | 8.05 |\n| พารามิเตอร์ LoRA fp32 + grad + Adam m, v (33.0M × 16 B) | 0.53 |\n| checkpoint ของ GC ที่ขอบแต่ละชั้น (7.4k × 2560 × 2 B × 36) | 1.37 |\n| activation ของ 1 ชั้นตอน recompute (≈ 190 KB ต่อ token) | 1.40 |\n| logits เฉพาะตำแหน่งที่มี label | 0.17 |\n| CUDA context และ allocator | ≈ 1.5 |\n| **peak** | **≈ 13** (batch เฉลี่ยใช้ ≈ 11) |\n\nทำไมต้องเปิด GC: ถ้าไม่เปิดจะใช้ activation ≈ 6.8 MB ต่อ token\n\n- micro 16 กรณีแย่สุดต้องใช้ ≈ 50 GB จึง OOM แน่นอน\n- micro 4 ใช้ ≈ 12.6 GB รวมทั้งหมดแล้ว ≈ 22.7 GB ซึ่งเสี่ยง OOM บนการ์ด 24 GB\n- จึงยอมจ่ายเวลาเพิ่ม 50% แลกกับการไม่ OOM แน่นอนบนการ์ด 24 GB ทุกรุ่น\n\nทำไมตั้ง `lora_dropout` = 0: PEFT สำเนา input ของทุก linear เมื่อใช้ dropout ทำให้ activation ที่ไม่มี GC เพิ่มขึ้น ≈ 40% และข้อมูล 2 epoch × 8,000 ข้อความก็เสี่ยง overfit ต่ำอยู่แล้ว\n\n## 5. เหตุผลของ hyperparameter และคุณภาพที่คาด\n\n**rank 16 / alpha 32**\n\n- จำนวนพารามิเตอร์ที่เทรนได้ = Σ r·(in+out) ต่อชั้น = 917,504 × 36 = **33.0M (0.82% ของ 4.02B)**\n- adapter ขนาด ≈ 66 MB เมื่อเก็บเป็น bf16\n- งานนี้จำแนก 4 คลาส ซึ่ง intrinsic rank ต่ำ ตามรายงาน LoRA ค่า r 8–16 ก็อิ่มตัวแล้ว\n- vLLM ตั้ง `--max-lora-rank` เป็น **16** โดยปริยาย r=16 จึงใช้กับ B11 ได้โดยไม่ต้องเพิ่ม flag และไม่ต้องกันหน่วยความจำ LoRA เพิ่ม\n- ถ้าใช้ r=32 จะต้องแก้ทั้ง serve และ train แต่ไม่ได้ประโยชน์ที่วัดได้กับข้อมูลขนาดนี้\n\n**ใส่ LoRA ทุก linear ยกเว้น embedding และ lm_head**: embedding กับ lm_head ผูกกัน (`tie_word_embeddings=true`) และ LoRA ที่ lm_head ทำให้ vLLM ยุ่งยาก\n\n**lr 2e-4 · batch 32 · 500 step**\n\n- ใช้ค่ามาตรฐานของ LoRA ที่ alpha/r = 2 (QLoRA paper ใช้ 2e-4 กับ batch 16 ในโมเดลขนาด 7–13B)\n- ถ้าใช้ 1e-4 กับ 500 step เสี่ยง underfit ส่วน ≥ 3e-4 เสี่ยง loss กระโดดช่วงต้น\n- warmup 25 step ต้องตั้งด้วย `warmup_steps` ไม่ใช้ `warmup_ratio` เพราะ HOMEWORK ระบุว่า transformers 5 ต้องใช้แบบนี้\n\n**2 epoch**\n\n- รวมเป็น 16,000 sample-view\n- SFT สำหรับงานจำแนกของ LLM มักได้ val ดีที่สุดใน epoch ที่ 1–2 และเริ่ม overfit ตั้งแต่ epoch ที่ 3\n- เวลาที่เหลือในงบ (≥ 17 นาทีบน 3090) เก็บไว้รองรับความผิดพลาดของตัวเลข MFU แทนการเพิ่มเป็น epoch ที่ 3\n- เลือก checkpoint ระหว่าง epoch 1 กับ 2 ด้วย val `macro_f1` ถ้าเท่ากันให้ดู val_loss ที่ต่ำกว่า\n\n**คิด loss เฉพาะคำตอบ** (`{\"label\": \"X\"}<|im_end|>`): สัญญาณการเรียนรู้อยู่ที่ token ของ label ส่วน loss ของ prompt จะเจือจาง gradient และเปลือง logits\n\n**ไม่ถ่วงน้ำหนักหรือ oversample คลาส q** (168 แถว)\n\n- ข้อความคำถามภาษาไทยมีตัวบ่งชี้ทางคำชัดเจน เช่น ไหม, มั้ย, ยังไง, กี่, ?\n- การ oversample เสี่ยงให้ข้อความ neu ที่มีคำว่า \"ไหม\" ถูกทาย q ผิด\n- ต้องดู F1 ของ q แยกใน val-log หรือ COMPARE\n\n**val_metric ระหว่างเทรน**\n\n- forward 1 ครั้งต่อข้อความด้วยคำตอบเฉลย ได้ทั้ง `val_loss` (loss ของคำตอบ) และคำทำนาย ซึ่งคือ argmax เต็ม vocab ที่ตำแหน่ง token แรกของ label\n  - map: `pos`→pos · `ne`→neu · `neg`→neg · `q`→q · token อื่นนับเป็นตอบผิด\n- เพราะเป็น causal ตำแหน่งนั้นเห็นแค่ prefix `{\"label\": \"` ผลจึงเท่ากับ greedy decode เมื่อโมเดลตอบตามรูปแบบ\n- ตัวเลขทางการของ M3 ยังวัดด้วย vLLM แบบ greedy (`temperature=0`, `max_tokens=16`) ตามเดิม\n\n**macro_f1 ที่คาด**\n\n- อ้างอิงจากงานตีพิมพ์ (ยังต้องตรวจสอบ): encoder ภาษาไทยที่ fine-tune บน wisesight เต็ม 21.6k ได้ micro-F1 ≈ 0.70–0.76 และ macro-F1 ≈ 0.55–0.62 (กลุ่ม WangchanBERTa และ XLM-R)\n- Qwen3-4B + LoRA บน 8k แถว (37% ของข้อมูล) คาดว่าได้ **val macro_f1 0.55–0.65**\n- กรณีแย่สุดสมมติ pos 0.55 · neu 0.75 · neg 0.60 · q 0.00 ได้ 0.475 ซึ่งยังผ่าน 0.450\n  - เป้า 0.450 จะพลาดก็ต่อเมื่อ q F1 = 0 **และ** ค่าเฉลี่ยของ 3 คลาสที่เหลือ < 0.60\n- ชุดลับ 200 ข้อความมี q แค่ ≈ 4 ข้อความ (57/2671 × 200) ทำให้ macro_f1 ของชุดลับแกว่งได้ ±0.04–0.05\n- **เกณฑ์รับ: val macro_f1 ≥ 0.55** เพื่อให้มีระยะ ≈ 2σ เหนือ 0.450\n- Baseline zero-shot คาดว่าได้ ≈ 0.35–0.50 เพราะสับสน neu (โฆษณาและข่าว) จึงน่าจะได้ส่วนต่าง ≥ 0.030 ตาม NFR-05 โดยไม่ยาก\n\n## 6. ข้อกำหนดสำหรับ B09/B10 (ต้องทำตาม ไม่เช่นนั้นงบเวลาในหัวข้อ 4 ใช้ไม่ได้)\n\n1. ทุกช่วงของงาน\n   - `results/train/prompt.md`: system prompt ต้องไม่เกิน **150 token** และคำตอบต้องเป็น `{\"label\": \"<pos|neu|neg|q>\"}` เป๊ะ ไม่ห่อด้วย code fence\n   - ถ้า S = 300 จะได้ 8,000 × 369 ≈ 2.95M token ต่อ epoch ทำให้ 3090 DDP ใช้ ≈ 55 นาที ซึ่งเกินงบ\n2. ช่วง `setup` (ยังไม่นับเวลา)\n   - ดาวน์โหลดโมเดลลง HF cache แล้วตรวจ `torch.cuda.device_count()==2`\n   - รัน **smoke test**: `torchrun` 2 GPU, batch ยาวสุด 16 × 463 token, 20 step\n   - เกณฑ์ผ่าน: peak memory ≤ 20 GB และ ETA = (s/step × 500) + 3 นาที ≤ **40 นาที**\n3. `train.py` (เทรน)\n   - `torchrun --nproc_per_node 2` และโหลดโมเดลด้วย `device_map={\"\": local_rank}` (ห้ามใช้ `\"auto\"`)\n   - `ddp_find_unused_parameters=False`\n   - `gradient_checkpointing_kwargs={\"use_reentrant\": False}` คู่กับ `model.enable_input_require_grads()`\n   - `group_by_length=True`\n   - `set_seed(368965357)` และตั้ง `data_seed` ด้วยค่าเดียวกัน\n   - เก็บ adapter ของแต่ละ epoch\n4. `train.py` (loss)\n   - ใช้ `compute_loss` แบบกำหนดเอง: เรียก `base.model(...)` ให้ได้ `last_hidden_state` แล้วเลือกเฉพาะตำแหน่งที่ `labels != -100` (หลัง shift) ก่อนส่งเข้า `lm_head`\n5. `train.py` (ตัวกันเวลา): ใส่ **TimeLimitCallback** ที่หยุดเมื่อช่วง train ผ่านไป 40 นาที แล้วบันทึกและวัด val ทันที เพื่อให้ไม่เกิน 45 นาทีแม้ประเมิน MFU ผิด\n6. Log\n   - `train-log.csv` เขียนเฉพาะ rank 0 ทุก optimizer step และใช้ `torch.cuda.max_memory_allocated` เป็น `gpu_mem_mb`\n   - `val-log.csv` เขียน 1 แถวต่อ epoch\n7. แผนสำรองถ้า DDP หรือ NCCL ค้างบนการ์ด GeForce\n   - ลอง `NCCL_P2P_DISABLE=1` ก่อน\n   - ถ้ายังไม่ได้ ให้เทรน 1 GPU ด้วย micro 16 × accum 2 (global 32 เท่าเดิม) และตั้ง `gpus: 1`\n   - บน 4090/5090 ใช้ ≈ 16–20 นาที บน 3090 ตัวกันเวลา 40 นาทีจะหยุดที่ ≈ 1.7 epoch แล้วเลือก checkpoint ตาม val ตามปกติ\n\n## 7. ตัวอย่าง `train-config.json`\n\n```json\n{\n  \"tag\": \"hw-1b-m8nn37\",\n  \"base_model\": \"Qwen/Qwen3-4B-Instruct-2507\",\n  \"method\": \"lora\",\n  \"seed\": 368965357,\n  \"epochs\": 2,\n  \"batch_size\": 32,\n  \"per_device_batch_size\": 16,\n  \"grad_accum\": 1,\n  \"learning_rate\": 0.0002,\n  \"lr_scheduler\": \"cosine\",\n  \"warmup_steps\": 25,\n  \"lora_rank\": 16,\n  \"lora_alpha\": 32,\n  \"lora_dropout\": 0.0,\n  \"target_modules\": [\"q_proj\",\"k_proj\",\"v_proj\",\"o_proj\",\"gate_proj\",\"up_proj\",\"down_proj\"],\n  \"max_seq_len\": 512,\n  \"gradient_checkpointing\": true,\n  \"gpus\": 2,\n  \"selected_checkpoint\": \"<epoch ที่ val macro_f1 สูงสุด เช่น checkpoint-500>\"\n}\n```",
+   "error": "",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B08.md",
+   "ended": "2026-12-19T05:01:39+07:00",
+   "duration_s": 631.8,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B09",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B09): เตรียม wisesight_sentiment + split.json + prompt.md\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/ai/train/prepare_data.py\nเกณฑ์เสร็จ (done): โหลด pythainlp/wisesight_sentiment ด้วย HF_TOKEN จาก env · train = sorted(random.Random(368965357).sample(range(21628), 8000)) · val = sorted(random.Random(368965357).sample(range(2404), 800)) · ตัด 500 ตัวอักษร · ไม่แตะ test · เขียน results/train/split.json (id + sha256 ของข้อความหลัง strip) · prompt.md · DATA-CARD.md (จำนวนต่อ label)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/voiceofcustomer/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 2,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T05:04:17+07:00",
+   "value": "เขียน [ai/train/prepare_data.py](/workspace/plans/voiceofcustomer/app/ai/train/prepare_data.py) ให้ใช้ `HF_TOKEN` โหลดเฉพาะ train/validation และสร้าง `split.json`, `prompt.md`, `DATA-CARD.md` ใน `results/train/`.",
+   "started": "2026-12-19T05:03:12+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B09.md",
+   "duration_s": 65.1,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B10",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B10): สคริปต์เทรน LoRA + วัด Validation (Baseline เทียบ)\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/ai/train/train.py\nเกณฑ์เสร็จ (done): train.py · eval_val.py · common.py ใน ai/train/ ทำครบตามสเปก: SEED 368965357 · ค่าตาม DECISION.md · train-log.csv ทุก optimizer step · val-log.csv ทุก epoch (val_metric = macro_f1) · เลือก checkpoint จาก val · บันทึก adapter + adapter.tar.gz · val_predictions.jsonl ของ Baseline และโมเดลที่เทรนด้วย temperature 0 max_tokens 16 · train-config.json · model-card.json · curves.png · ตรวจด้วย smoke test บน CPU: โมเดล causal LM ขนาดจิ๋วที่สร้างจาก config ในเครื่อง (ไม่ดาวน์โหลด Qwen3-4B) กับข้อมูลสังเคราะห์ชุดเล็ก 1–2 epoch แล้วได้ไฟล์ผลทุกไฟล์ในรูปแบบถูกต้อง · การเทรนจริงบน GPU ทำในระยะ M ไม่ใช่เกณฑ์ของบล็อกนี้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B08 (เลือก LoRA/QLoRA · rank · epoch · 1 หรือ 2 GPU): ผลอยู่ที่ {{file:B08}}\n- B09 (เตรียม wisesight_sentiment + split.json + prompt.md): /workspace/plans/voiceofcustomer/app/ai/train/prepare_data.py\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 4,
+    "depends_on": [
+     "B08",
+     "B09"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 3600,
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "max_rounds": 2,
+    "criteria": "train.py · eval_val.py · common.py ใน ai/train/ ทำครบตามสเปก: SEED 368965357 · ค่าตาม DECISION.md · train-log.csv ทุก optimizer step · val-log.csv ทุก epoch (val_metric = macro_f1) · เลือก checkpoint จาก val · บันทึก adapter + adapter.tar.gz · val_predictions.jsonl ของ Baseline และโมเดลที่เทรนด้วย temperature 0 max_tokens 16 · train-config.json · model-card.json · curves.png · ตรวจด้วย smoke test บน CPU: โมเดล causal LM ขนาดจิ๋วที่สร้างจาก config ในเครื่อง (ไม่ดาวน์โหลด Qwen3-4B) กับข้อมูลสังเคราะห์ชุดเล็ก 1–2 epoch แล้วได้ไฟล์ผลทุกไฟล์ในรูปแบบถูกต้อง · การเทรนจริงบน GPU ทำในระยะ M ไม่ใช่เกณฑ์ของบล็อกนี้",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B08",
+    "B09"
+   ],
+   "error": "",
+   "ended": "2026-12-19T06:33:28+07:00",
+   "value": "B10 เสร็จแล้ว ไฟล์ทั้งหมดอยู่ใน `ai/train/` และไม่ได้แตะไฟล์ของบล็อกอื่น\n\nรอบก่อน (w1) เขียนไฟล์ไว้ครบแล้ว แต่รอบตรวจ (r1) หมดเวลา และ `out/B10.md` ยังว่าง รอบนี้ผมจึงตรวจไฟล์เดิมเทียบกับ PROBLEM, HOMEWORK, DESIGN §5 และ DECISION.md แล้วรัน smoke test ซ้ำ\n\n**ผล smoke test บน CPU:** ผ่าน 108/108 ทั้งก่อนและหลังแก้ ใช้โมเดล Qwen3 จิ๋วที่สร้างจาก config ในเครื่องกับข้อมูลสังเคราะห์ ไม่ได้ดาวน์โหลดอะไร ทดสอบทั้งแบบ 1 process 2 epoch และ DDP 2 process ได้ไฟล์ผลครบทุกไฟล์ในรูปแบบที่สเปกกำหนด โมเดลจิ๋วแทบไม่ได้เรียนรู้ (val macro_f1 0.128) การทดสอบนี้จึงยืนยันว่าสคริปต์ทำงานและไฟล์ถูกรูปแบบ ไม่ได้บอกคุณภาพโมเดล ส่วนการเทรนจริงบน GPU (bf16, NCCL) ยังไม่ได้รัน รอระยะ M\n\n**ไฟล์:**\n- **`train.py`**: แก้รอบนี้จุดเดียว\n  - เดิมถ้าเครื่อง GPU ไม่มี matplotlib สคริปต์จะล้มตอนเทรนจบ และไม่ได้ `model-card.json`\n  - ตอนนี้ตรวจตั้งแต่เริ่มรัน ถ้าไม่มีจะหยุดทันที และเขียน `model-card.json` ก่อนวาด `curves.png`\n- **`common.py`, `eval_val.py`**: ตรวจแล้วไม่ต้องแก้\n- **`smoke_test.py`**: ชุดทดสอบของบล็อกนี้ ใช้รันซ้ำได้ด้วย `python ai/train/smoke_test.py --ddp`\n\nลบ `ai/train/__pycache__` ที่เกิดจากการทดสอบออกแล้ว และบันทึกความคืบหน้าลง `msgs/B10__progress.md`",
+   "started": "2026-12-19T06:24:37+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B10.md",
+   "duration_s": 530.6,
+   "review": "APPROVED รอบ 1 โดย cyolo1",
+   "rounds": 1
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B11): Serving vLLM 2 GPU + LoRA + NGINX c1/c2/c3\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/ai/serve/start_c3.sh\nเกณฑ์เสร็จ (done): start_c1.sh (GPU 0 --max-num-seqs 1) · start_c2.sh (GPU 0 continuous batching) · start_c3.sh (vLLM พอร์ต 8001 CUDA_VISIBLE_DEVICES=0 และ 8002 =1 · --enable-lora --lora-modules voc=<adapter> · --max-num-seqs 256 · --gpu-memory-utilization 0.90) · nginx_c1/c2/c3.conf least_conn + proxy_buffering off + ตรวจ key จาก api_key.conf ที่ไม่ commit + log format hw\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/voiceofcustomer/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T05:04:30+07:00",
+   "value": "เขียน [start_c3.sh](/workspace/plans/voiceofcustomer/app/ai/serve/start_c3.sh) ให้เปิด vLLM บน GPU 0/พอร์ต 8001 และ GPU 1/พอร์ต 8002 พร้อม LoRA และค่าที่กำหนด",
+   "started": "2026-12-19T05:03:11+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B11.md",
+   "duration_s": 79.4,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B12",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B12): สคริปต์วัดคุณภาพ + loadgen แบบ stream + Failover\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/ai/loadgen/loadgen.py\nเกณฑ์เสร็จ (done): ai/eval/run_eval.py ส่งตาม ORDER ไป 127.0.0.1:8080 ครั้งละ 4 คำขอ (model voc และ base) เขียน predictions.jsonl และ baseline_predictions.jsonl ตาม schema · loadgen.py ใช้ stream:true + include_usage ยิง N 1–512 วัด ttft_ms · speed_tps · completion_tokens · stream_broken เขียน loadgen_raw.jsonl และ summary.json (ttft_p95_ms · speed_p5_tps · error_rate_pct · capacity) · failover.sh หยุดกลุ่ม GPU 1 ที่วินาที 30 เปิดคืนที่ 90 เขียน failover_timeline.json\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B11 (Serving vLLM 2 GPU + LoRA + NGINX c1/c2/c3): /workspace/plans/voiceofcustomer/app/ai/serve/start_c3.sh\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B11"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B11"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T05:08:27+07:00",
+   "value": "เขียน [loadgen.py](/workspace/plans/voiceofcustomer/app/ai/loadgen/loadgen.py)",
+   "started": "2026-12-19T05:04:31+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B12.md",
+   "duration_s": 236.1,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B13",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B13): Live Training Dashboard 1280×720\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/dashboard/index.html\nเกณฑ์เสร็จ (done): หน้า 4 ช่อง (Vast.ai instances · nvidia-smi GPU 0/1 · กราฟ train loss จาก train-log.csv และ val macro_f1 · Eval progress x/200 + errors) และนาฬิกา UTC · อ่านข้อมูลผ่าน SSH tunnel ทุก 5 วินาที · capture.py จับภาพ JPEG q70 ทุก 20 วินาที\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B10 (สคริปต์เทรน LoRA + วัด Validation (Baseline เทียบ)): /workspace/plans/voiceofcustomer/app/ai/train/train.py\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 2,
+    "depends_on": [
+     "B10"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 900,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B10"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T06:35:41+07:00",
+   "value": "เขียนไฟล์ [dashboard/index.html](/workspace/plans/voiceofcustomer/app/dashboard/index.html) ครับ.",
+   "started": "2026-12-19T06:33:28+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B13.md",
+   "duration_s": 132.6,
+   "review": null
+  },
+  "B14": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B14",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ VoiceOfCustomer ครบชุด (แทร็ก B ข้อ 2 · ป้ายเครื่อง hw-1b-m8nn37 · nonce m8nn372aosg5 · SEED 368965357) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียม wisesight_sentiment และเทรน LoRA ของ Qwen/Qwen3-4B-Instruct-2507 ใต้ ai/train/ · Serving vLLM 1 replica ต่อ GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen แบบ stream และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 2 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving แบบ stream · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B14): รวมระบบ + ทดสอบโหมดจำลอง\nโฟลเดอร์งานร่วม: /workspace/plans/voiceofcustomer/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/voiceofcustomer/app/INTEGRATION.md\nเกณฑ์เสร็จ (done): clone ใหม่ → cp .env.example .env → docker compose up -d --build → /api/health 200 ภายใน 600 s · ชุด 30 บรรทัด [[pos:90]] ได้สถานะครบภายใน 60 s กระจาย 2 upstream · TC-R1..R4 ใน TEST-DATA ได้ผลตรงผ่านเว็บ · unit test ผ่านทั้งหมด · INTEGRATION.md บันทึกผล\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/voiceofcustomer/app/docker-compose.yml\n- B02 (โลโก้ VoiceOfCustomer (วาดด้วยสคริปต์)): /workspace/plans/voiceofcustomer/app/web/public/logo.png\n- B03 (กติกา R1–R4 · G1–G12 · parseAnswer · BUG_MODE + unit test): /workspace/plans/voiceofcustomer/app/web/lib/rules.ts\n- B04 (mock-ai-0/1 แบบ OpenAI + logprobs + NGINX โหมดจำลอง): /workspace/plans/voiceofcustomer/app/mock-ai/app.py\n- B05 (Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน): /workspace/plans/voiceofcustomer/app/web/lib/dispatcher.ts\n- B06 (API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API): /workspace/plans/voiceofcustomer/app/web/app/api/batches/route.ts\n- B07 (หน้าเว็บทั้งหมด + data-testid): /workspace/plans/voiceofcustomer/app/web/app/submit/page.tsx\n- B08 (เลือก LoRA/QLoRA · rank · epoch · 1 หรือ 2 GPU): ผลอยู่ที่ {{file:B08}}\n- B09 (เตรียม wisesight_sentiment + split.json + prompt.md): /workspace/plans/voiceofcustomer/app/ai/train/prepare_data.py\n- B10 (สคริปต์เทรน LoRA + วัด Validation (Baseline เทียบ)): /workspace/plans/voiceofcustomer/app/ai/train/train.py\n- B11 (Serving vLLM 2 GPU + LoRA + NGINX c1/c2/c3): /workspace/plans/voiceofcustomer/app/ai/serve/start_c3.sh\n- B12 (สคริปต์วัดคุณภาพ + loadgen แบบ stream + Failover): /workspace/plans/voiceofcustomer/app/ai/loadgen/loadgen.py\n- B13 (Live Training Dashboard 1280×720): /workspace/plans/voiceofcustomer/app/dashboard/index.html\nบล็อกนี้คือบล็อกรวม/ทดสอบ: แก้ไฟล์ของบล็อกอื่นใน /workspace/plans/voiceofcustomer/app ได้เท่าที่จำเป็นเพื่อให้ทำงานร่วมกัน\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B04",
+     "B05",
+     "B07",
+     "B10",
+     "B12",
+     "B13"
+    ],
+    "cwd": "/workspace/plans/voiceofcustomer/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B04",
+    "B05",
+    "B07",
+    "B10",
+    "B12",
+    "B13"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T06:52:06+07:00",
+   "value": "เขียน/แก้ไฟล์: `INTEGRATION.md`, `.gitignore`, `docker-compose.yml`, `nginx/nginx.conf`, `web/` (Dockerfile, dependencies, instrumentation และ API ที่เชื่อม Dispatcher), `mock-ai/` (Dockerfile และ requirements)\n\nทดสอบผ่าน: health 200, 30 รายการเสร็จใน 1.04 วินาทีผ่าน 2 upstreams, R1–R4 19/19, failover 20/20, B03 71/71, B05 17/17 และ production build. AI trainer smoke test รันไม่ได้เพราะเครื่องนี้ไม่มี `torch` — บันทึกไว้ใน `INTEGRATION.md`.",
+   "started": "2026-12-19T06:35:41+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261219-045101-aeko/out/B14.md",
+   "duration_s": 985.2,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 6.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-18T22:47:25+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-17 22:47"
+    },
+    "week_pct": 0,
+    "plan": "free"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-19T06:24:30+07:00",
+    "source": "/usage",
+    "session_pct": 69,
+    "session_resets": "Dec 19, 9:50am (Asia/Bangkok)",
+    "week_pct": 11,
+    "week_resets": "Dec 19, 3pm (Asia/Bangkok)"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.3s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-19T06:24:33+07:00",
+    "source": "/usage",
+    "session_pct": 24,
+    "session_resets": "Dec 19, 9:40am (Asia/Bangkok)",
+    "week_pct": 68,
+    "week_resets": "Dec 21, 6am (Asia/Bangkok)"
+   },
+   "unusable": null,
+   "stop_reason": null
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}
