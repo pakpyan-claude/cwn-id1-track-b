@@ -26,3 +26,7 @@ __pycache__/
 .venv/
 test-results/
 playwright-report/
+
+# Playwright storage state (kept outside the repo, never committed)
+vast_state*.json
+*storage_state*.json
