@@ -13,6 +13,10 @@ MODEL="Qwen/Qwen3-4B-Instruct-2507"
 #   restart the GPU 1 group after the failover window (C4): GPUS=1
 GPUS="${GPUS:-0 1}"
 MAX_NUM_SEQS="${MAX_NUM_SEQS:-256}"
+# Qwen3-4B-2507 defaults to a 262k context; its KV cache does not fit in 24 GB, so vLLM would refuse
+# to start. Prompt (system + 500 chars) + 16 answer tokens stays far below 2048.
+MAX_MODEL_LEN="${MAX_MODEL_LEN:-2048}"
+MODEL="${MODEL_PATH:-$MODEL}"   # local rehearsal only (a small Qwen3 under the same served name)
 
 if [[ ! -d "$ADAPTER_DIR" ]]; then
   echo "LoRA adapter directory not found: $ADAPTER_DIR" >&2
@@ -52,7 +56,10 @@ start_replica() {
     --enable-lora \
     --lora-modules "voc=$ADAPTER_DIR" \
     --max-num-seqs "$MAX_NUM_SEQS" \
-    --gpu-memory-utilization 0.90 \
+    --max-model-len "$MAX_MODEL_LEN" \
+    --served-model-name "Qwen/Qwen3-4B-Instruct-2507" \
+    --gpu-memory-utilization "${GPU_MEM_UTIL:-0.90}" \
+    ${VLLM_EXTRA_ARGS:-} \
     >"$log_file" 2>&1 </dev/null &
   echo "$!" >"$pid_file"
   echo "Started vLLM GPU $gpu on 127.0.0.1:$port (PID $(<"$pid_file")); log: $log_file"

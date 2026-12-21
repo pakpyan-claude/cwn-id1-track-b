@@ -77,7 +77,8 @@ def load_order(manifest: Path, input_dir: Path, nonce: str) -> list[tuple[str, s
             if len(candidates) != 1:
                 raise FileNotFoundError(f"cannot find a unique input file for id {item_id!r} in {input_dir}")
             path = candidates[0]
-        items.append((item_id, path.read_text(encoding="utf-8")))
+        # same rule as training, eval_val.py and eval_hidden.py: strip, keep the first 500 characters
+        items.append((item_id, path.read_text(encoding="utf-8").strip()[:500]))
     return items
 
 

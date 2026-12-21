@@ -244,13 +244,22 @@ def answer_text(label: str) -> str:
     return json.dumps({"label": label}, ensure_ascii=False)
 
 
+_EOT_CACHE: dict[int, str] = {}
+
+
 def end_of_turn_token(tokenizer) -> str:
-    vocab = tokenizer.get_vocab()
-    if "<|im_end|>" in vocab:
-        return "<|im_end|>"
-    if tokenizer.eos_token is None:
-        raise ValueError("tokenizer has neither <|im_end|> nor an eos token")
-    return tokenizer.eos_token
+    # get_vocab() builds a 151k-entry dict on every call (~0.1-0.3 s); encode_answer() runs once per
+    # example, so without this cache tokenising 8,800 rows took 14-42 minutes before step 1.
+    key = id(tokenizer)
+    if key not in _EOT_CACHE:
+        vocab = tokenizer.get_vocab()
+        if "<|im_end|>" in vocab:
+            _EOT_CACHE[key] = "<|im_end|>"
+        elif tokenizer.eos_token is None:
+            raise ValueError("tokenizer has neither <|im_end|> nor an eos token")
+        else:
+            _EOT_CACHE[key] = tokenizer.eos_token
+    return _EOT_CACHE[key]
 
 
 def stop_token_ids(tokenizer) -> list[int]:
