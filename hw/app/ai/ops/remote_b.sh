@@ -57,9 +57,12 @@ setup)
   uv pip install --system -q "vllm==${VLLM_VERSION}" peft datasets matplotlib aiohttp "huggingface_hub[cli]" 2>&1 | tail -3
   python3 -c "import vllm, torch, transformers, peft; print('vllm', vllm.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"
   [ -d ~/repo ] || git clone -q "$REPO" ~/repo
-  ln -sfn ~/repo/hw/app "$APP"
+  # A real copy, not a symlink: common.py finds results/ with Path.resolve(), which would follow a
+  # symlink into ~/repo/hw/results, outside the folder recorder.py watches.
+  git -C ~/repo pull -q --ff-only; mkdir -p "$APP" && cp -a ~/repo/hw/app/. "$APP"/
   [ -d ~/hidden_eval ] || { unzip -q ~/hidden_eval_p02_voice_of_customer.zip -d ~ && ls ~/hidden_eval | wc -l; }
   python3 -c "import torch;print(torch.cuda.is_available(), torch.cuda.device_count())" | tee /dev/stderr | grep -qx "True 2"
+  (cd "$APP/ai/train" && python3 -c "import common as C, os; print('results dir', C.DEFAULT_RESULTS_DIR); assert str(C.DEFAULT_RESULTS_DIR) == os.path.expanduser('~/hw/results/train')")
   hf download Qwen/Qwen3-4B-Instruct-2507 --exclude "*.pth" > /dev/null
   cd "$APP" && python3 ai/train/prepare_data.py
   unset HF_TOKEN
