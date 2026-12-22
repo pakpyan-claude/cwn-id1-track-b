@@ -5,6 +5,6 @@ logs/*.log
 web/node_modules/
 web/.next/
 web/tsconfig.tsbuildinfo
-results/
+/results/
 __pycache__/
 *.py[cod]
