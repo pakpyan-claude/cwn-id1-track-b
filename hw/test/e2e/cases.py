@@ -888,7 +888,7 @@ def key_1(c):
     _acl(c, "TC-KEY-1", "NGINX API key", [("ไม่มี Authorization", f"HTTP {a}", a == 401), ("key ผิด", f"HTTP {b}", b == 401)])
 
 
-@case("TC-STAMP-1", "build-stamp ครบทุกหน้า")
+@case("TC-STAMP-1", "build-stamp ครบทุกหน้า · รูปบนหน้าโหลดได้ทุกรูป (F11)")
 def stamp_1(c):
     pages = {"": ["/login"], "staff1": ["/submit", "/results"], "reviewer1": ["/report"], "admin1": ["/telemetry"]}
     for u, paths in pages.items():
@@ -902,6 +902,8 @@ def stamp_1(c):
             c.note(f"{p}: {s}")
             expect("hw-1b-m8nn37" in s and "AI_MODE=mock" in s and re.search(r"\d\d:\d\d:\d\dZ", s) is not None
                    and re.fullmatch(r"[0-9a-f]{7}", commit) is not None and f"commit {commit}" in s, f"{p}: build-stamp '{s}'")
+            broken = c.page.eval_on_selector_all("img", "els => els.filter(e => !e.naturalWidth).map(e => e.src)")
+            expect(not broken, f"{p}: broken images {broken}")
 
 
 @case("TC-TEL-1", "พัก Dispatcher มีปกติ 7 + ด่วน 2 → telemetry-pending 7")

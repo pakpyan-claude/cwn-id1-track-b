@@ -17,6 +17,8 @@ FOUND = [
     ("เว็บผิด", "กดส่ง 3 ครั้งติดกันได้ 3 ชุด (F1)", "ปุ่มถูกปิดหลัง React วาดใหม่เท่านั้น", "ล็อกด้วย `useRef`"),
     ("เว็บผิด", "อักขระ NUL ได้ HTTP 500 (F2)", "PostgreSQL เก็บ U+0000 ไม่ได้", "ตอบ 400"),
     ("เว็บผิด", "แถว upstream ชื่อ `mock_ai` (F4) · `commit unknown` (F5)", "นับชื่อกลุ่มของ NGINX เป็นเซิร์ฟเวอร์ · ไม่มีค่า commit ใน container", "รับเฉพาะ `host:port` · อ่าน HEAD จาก `.git`"),
+    ("เว็บผิด", "โลโก้โหลดไม่ขึ้น (F11) · พบตอนดู GIF ของรอบเต็มรอบแรก (ผ่าน 108 / 108) จึงแก้แล้วรันบันทึกใหม่ทั้งชุด", "`Dockerfile` ไม่ได้คัดลอก `public`", "เพิ่ม `COPY public` · TC-STAMP-1 ตรวจรูปทุกหน้า"),
+    ("สคริปต์ผิด", "TC-GPU-1 ไม่ผ่านในรอบลอง 1 ครั้ง", "เทียบ system prompt โดยไม่ต่อข้อความที่โค้ดแบ่งเป็นหลายบรรทัด", "ต่อข้อความก่อนเทียบ"),
 ]
 
 
@@ -40,7 +42,7 @@ def main() -> None:
            f"แผน: [TEST-PLAN.md](TEST-PLAN.md) (แก้ตามผลตรวจไขว้ [PLAN-REVIEW.md](PLAN-REVIEW.md)) · ชุดทดสอบ: [`e2e/`](e2e/) (`python test/e2e/suite.py`) · ผลดิบ: [`e2e/results.json`](e2e/results.json)", "",
            "| รายการ | ค่า |", "|---|---|",
            f"| รอบที่บันทึก | {first} → {last} (UTC) |",
-           f"| เว็บ | `AI_MODE=mock` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · commit `{commit}` (เห็นใน `build-stamp` ทุก GIF) |",
+           f"| เว็บ | `AI_MODE=mock` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · commit `{commit}` (เห็นใน `build-stamp` ของหน้าเว็บ) |",
            f"| เบราว์เซอร์ | Chromium headless (Python Playwright) · viewport 1280×720 |",
            f"| ผล | **ผ่าน {passed} / {n}** · ไม่ผ่าน {sum(r['verdict'] == 'FAIL' for r in rows)} · สคริปต์ล้ม {sum(r['verdict'] == 'ERROR' for r in rows)} |",
            f"| GIF | {with_gif} / {n} ไฟล์ใน `evidence/gif/TC-*.gif` · ใหญ่สุด {big / 1e6:.2f} MB · รวมทุก GIF ใน `evidence/gif/` + `test/evidence/bughunt/gif/` {sum(f.stat().st_size for d in ("evidence/gif", "test/evidence/bughunt/gif") for f in (HW / d).glob("*.gif")) / 1e6:.1f} MB (เพดาน 90 MB) · วิดีโอยาวสุด {longest:.1f} วินาที · 10 fps · กว้าง 960 px |",

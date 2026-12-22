@@ -178,7 +178,7 @@
 | TC-UP-2 | หยุด mock-ai-1 → 20 รายการไม่ ERROR · upstream-row down 1 แถว | FR-13 · NFR-08 | UI |
 | TC-UP-3 | upstream ล่มทั้งคู่แล้วกลับมา → ERROR ครั้งที่ 3 · งานใหม่สำเร็จ · ไม่มีแถวชื่อกลุ่ม (F4) | FR-13 · NFR-08 | UI |
 | TC-KEY-1 | NGINX ไม่มี Authorization หรือ key ผิด → 401 | NFR-07 | API |
-| TC-STAMP-1 | build-stamp ครบทุกหน้า | FR-14 | UI |
+| TC-STAMP-1 | build-stamp ครบทุกหน้า · รูปบนหน้าโหลดได้ทุกรูป (F11) | FR-14 | UI |
 | TC-TEL-1 | พัก Dispatcher มีปกติ 7 + ด่วน 2 → telemetry-pending 7 | FR-04 · FR-13 | UI |
 | TC-API-1 | POST /api/test/reset และ /api/test/dispatcher ไม่มี key หรือ key ผิด → 403 ทั้ง 4 แบบ · ข้อมูลไม่ถูกลบ · ไม่ถูกพัก | FR-16 | API |
 | TC-API-2 | reset 20 ครั้งระหว่างประมวลผล → 200 ทุกครั้ง (deadlock) | FR-16 | API |
