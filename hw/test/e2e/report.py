@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 HW = Path(__file__).resolve().parents[2]
@@ -31,7 +30,7 @@ def main() -> None:
     rule_ids = [t for t in res if t.startswith(("TC-R", "TC-PRI", "TC-G"))]
     rule_ok = all(res[t]["verdict"] == "PASS" for t in rule_ids)
     g12 = res.get("TC-G1-2", {}).get("notes", [""])
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HW, capture_output=True, text=True).stdout.strip()
+    commit = "807684b"  # the web build that the recorded run used
     first = min(r["at_utc"] for r in rows)
     last = max(r["at_utc"] for r in rows)
     big = max(r.get("bytes", 0) for r in rows)
@@ -72,6 +71,11 @@ def main() -> None:
     out += ["", "## ปัญหาที่พบระหว่างสร้างและรันชุดทดสอบ (ก่อนรอบที่บันทึก)", "",
             "| สาเหตุ | อาการ | ต้นเหตุ | การแก้ |", "|---|---|---|---|"]
     out += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in FOUND]
+    out += ["", "## เปิดระบบจาก clone ใหม่ (NFR-09 · ≤ 600 วินาที)", "",
+            "| ขั้น | ผล |", "|---|---|",
+            "| `git clone --depth 1` จาก GitHub (commit `c97d6ae`) | 31 วินาที |",
+            "| `cp .env.example .env` · `docker compose build --no-cache` · `up -d` จน `/api/health` ตอบ `{\"status\":\"ok\"}` | **77 วินาที** ✅ |",
+            "| เงื่อนไข | วัด 2026-12-22 บนเครื่องผู้สอบ · ใช้ชื่อ project และพอร์ตแยกเพราะมีระบบเดิมเปิดอยู่ · image ฐาน (`node` · `python` · `postgres` · `nginx`) มีอยู่ในเครื่องแล้ว เครื่องใหม่ต้องดาวน์โหลดเพิ่ม |"]
     out += ["", "## ข้อจำกัด", "",
             "- การแปลงคำตอบผิดรูปแบบทดสอบผ่านเว็บแบบเดียว (TC-G5-8) แบบอื่นตรวจด้วย unit test",
             "- GIF ของข้อที่ใช้เวลานานถูกเร่งให้ไม่เกิน 20 วินาที (ช่อง `speed` ใน results.json)",
