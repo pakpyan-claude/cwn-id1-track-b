@@ -79,6 +79,13 @@ def _accept(c: Ctx, lines, n: int | None = None, urgent: bool = False, final: bo
     return rows
 
 
+def _psql(sql: str) -> str:
+    r = compose("exec", "-T", "db", "psql", "-U", "voc", "-At", "-c", sql)
+    if r.returncode:
+        raise Fail(f"psql: {r.stderr[-200:]}")
+    return r.stdout.strip()
+
+
 def _no_rows(c: Ctx) -> None:
     c.page.goto(f"{BASE}/results")
     c.page.wait_for_timeout(1500)
@@ -127,6 +134,24 @@ def g1_6(c):
     start(c); _accept(c, "\n".join(texts(30)) + "\n", n=30)
 
 
+@case("TC-G1-7", "2 บรรทัด → รับ 2 แถว (R-02)")
+def g1_7(c):
+    start(c); _accept(c, texts(2))
+
+
+@case("TC-G1-8", "3 บรรทัดแบบ CRLF → รับ 3 แถว · ไม่มี \\r ในข้อความ (R-07)")
+def g1_8(c):
+    start(c)
+    want = ["ส่งช้า", "ใช้ได้", "มีสีดำไหม"]
+    r = c.submit_api("\r\n".join(want))
+    expect(r["status"] == 201, f"HTTP {r['status']}")
+    c.wait_results(3)
+    out = _psql("SELECT string_agg(encode(convert_to(text_raw, 'UTF8'), 'hex'), ',' ORDER BY item_no) FROM items")
+    got = [bytes.fromhex(x).decode("utf-8") for x in out.split(",")]
+    c.note(f"stored {got}")
+    expect(got == want, f"stored {got}")
+
+
 @case("TC-G2-1", "499 ตัวอักษร → รับ")
 def g2_1(c):
     start(c); _accept(c, ["ก" * 499])
@@ -172,6 +197,14 @@ def g2_7(c):
 def g2_8(c):
     start(c)
     r = _accept(c, ["ก"], final=True)[0]
+    c.highlight(ROW)
+    expect(r["status"] == "INVALID", f"status {r['status']}")
+
+
+@case("TC-G2-10", "2 ตัวอักษร → รับเข้าคิว แล้วได้ INVALID (R-03)")
+def g2_10(c):
+    start(c)
+    r = _accept(c, ["ดี"], final=True)[0]
     c.highlight(ROW)
     expect(r["status"] == "INVALID", f"status {r['status']}")
 
@@ -234,22 +267,22 @@ def _g4(c: Ctx, plan: list[tuple[str, int]], want: str) -> None:
         expect(seen == sorted(seen), f"group urgent={u} not FIFO: {seen}")
 
 
-@case("TC-G4-1", "ปกติ 10 → ด่วน 5 → ด่วน 5 → ด่วน 4 : ปกติ 1")
+@case("TC-G4-1", "ส่งปกติ 10 · ด่วน 5 · ด่วน 5 (รวม 20) → seq: ด่วน 1–4 · ปกติ 5 · ด่วน 6–9 · ปกติ 10 · ด่วน 11–12 · ปกติ 13–20")
 def g4_1(c):
     _g4(c, [("N", 10), ("U", 5), ("U", 5)], "UUUUNUUUUNUUNNNNNNNN")
 
 
-@case("TC-G4-2", "ด่วน 5 + ด่วน 5 ไม่มีปกติ → ด่วน 10 ติดกัน")
+@case("TC-G4-2", "ส่งด่วน 5 · ด่วน 5 ไม่มีปกติ → ด่วน seq 1–10 ติดกัน")
 def g4_2(c):
     _g4(c, [("U", 5), ("U", 5)], "U" * 10)
 
 
-@case("TC-G4-3", "ปกติ 3 → ด่วน 3 → ด่วน 3 · ปกติ 3")
+@case("TC-G4-3", "ส่งปกติ 3 · ด่วน 3 → seq: ด่วน 1–3 · ปกติ 4–6")
 def g4_3(c):
     _g4(c, [("N", 3), ("U", 3)], "UUUNNN")
 
 
-@case("TC-G4-4", "ปกติ 2 → ด่วน 5 → ด่วน 5")
+@case("TC-G4-4", "ส่งปกติ 2 · ด่วน 5 · ด่วน 5 → seq: ด่วน 1–4 · ปกติ 5 · ด่วน 6–9 · ปกติ 10 · ด่วน 11–12")
 def g4_4(c):
     _g4(c, [("N", 2), ("U", 5), ("U", 5)], "UUUUNUUUUNUU")
 
@@ -341,6 +374,23 @@ def g5_5(c):
 @case("TC-G5-6", "ตอบใน 61 วินาที → timeout ทุกครั้ง → ERROR · attempts 3")
 def g5_6(c):
     _g5_time(c, 61, "ERROR", "3", 260)
+
+
+@case("TC-G5-7", "ตอบใน 60 วินาที → สำเร็จครั้งแรก (R-04)")
+def g5_7(c):
+    _g5_time(c, 60, "OK", "1", 120)
+
+
+@case("TC-G5-8", "คำตอบ HTTP 200 ที่ไม่ใช่ JSON → ลอง 3 ครั้ง → ERROR (R-10)")
+def g5_8(c):
+    start(c)
+    _accept(c, ["[[neg:90]] badjson ส่งช้า", PLAIN])
+    rows = {r["item"]: r for r in c.wait_results(2)}
+    c.highlight(f"{ROW}[data-item='1']")
+    err = _psql("SELECT last_error FROM items WHERE item_no = 1")
+    c.note(f"{rows['1']['status']}/{rows['1']['attempts']} · {err} · plain {rows['2']['status']}/{rows['2']['attempts']}")
+    expect(rows["1"]["status"] == "ERROR" and rows["1"]["attempts"] == "3" and "แปลงคำตอบไม่ได้" in err, f"{rows['1']['status']}/{rows['1']['attempts']} {err}")
+    expect(rows["2"]["status"] == "OK" and rows["2"]["attempts"] == "1", "the plain item changed")
 
 
 # ---------------------------------------------------------------- G6
@@ -864,7 +914,7 @@ def tel_1(c):
     expect(p == 7 and paused == "true", f"telemetry-pending {p} paused {paused}")
 
 
-@case("TC-API-1", "API ทดสอบไม่มี key หรือ key ผิด → 403 · ข้อมูลไม่ถูกลบ")
+@case("TC-API-1", "POST /api/test/reset และ /api/test/dispatcher ไม่มี key หรือ key ผิด → 403 ทั้ง 4 แบบ · ข้อมูลไม่ถูกลบ · ไม่ถูกพัก")
 def api_1(c):
     _one(c)
     bad = {"X-Test-Key": "wrong-key"}
@@ -893,6 +943,82 @@ def health_1(c):
     st, body, _ = c.api("GET", "/api/health")
     c.show_check("TC-HEALTH-1", "/api/health", [("GET /api/health", f"HTTP {st} {body}", st == 200 and body == {"status": "ok"})])
     expect(st == 200 and body == {"status": "ok"}, f"HTTP {st} {body}")
+
+
+@case("TC-FILE-1", "หน้า /submit ไม่มีช่องไฟล์ · POST ไฟล์แบบ multipart → 400 ไม่มีแถว (R-06)")
+def file_1(c):
+    start(c)
+    c.page.goto(f"{BASE}/submit")
+    inputs = c.page.locator("input[type=file]").count()
+    f = {"name": "a.txt", "mimeType": "text/plain", "buffer": "ส่งช้า\nใช้ได้".encode("utf-8")}
+    codes = {k: c.context.request.post(f"{BASE}/api/batches", multipart={k: f}).status for k in ("file", "text")}
+    n = _count(c)
+    _acl(c, "TC-FILE-1", "ระบบรับเฉพาะข้อความ", [("input[type=file] ใน /submit", str(inputs), inputs == 0)] +
+         [(f"POST ไฟล์ในช่อง {k}", f"HTTP {s}", s == 400) for k, s in codes.items()] + [("แถวใหม่", str(n), n == 0)])
+
+
+@case("TC-OUTBOX-1", "พัก Dispatcher → ส่ง 3 → ใน PostgreSQL เป็น QUEUED ลำดับ 1–3 · เริ่มเว็บใหม่แล้วยังครบ · เปิดแล้วเสร็จ (R-08)")
+def outbox_1(c):
+    q = "SELECT string_agg(item_no || ':' || state || ':' || attempts, ',' ORDER BY item_no) FROM items"
+    want = "1:QUEUED:0,2:QUEUED:0,3:QUEUED:0"
+    start(c, paused=True)
+    _accept(c, texts(3))
+    before = _psql(q)
+    r = compose("restart", "-t", "2", "web")
+    expect(r.returncode == 0, f"restart: {r.stderr[-200:]}")
+    for _ in range(40):
+        try:
+            if c.api("GET", "/api/health")[0] == 200:
+                break
+        except Exception:
+            pass
+        time.sleep(1)
+    after = _psql(q)
+    c.login("staff1")
+    c.pause(False)
+    rows = c.wait_results(3)
+    c.page.wait_for_timeout(800)
+    c.note(f"before restart {before} · after {after} · then {[r['status'] for r in rows]}")
+    expect(before == want and after == want, f"outbox {before} / {after}")
+    expect([r["status"] for r in rows] == ["OK"] * 3 and {r["attempts"] for r in rows} == {"1"}, "items not finished once")
+
+
+@case("TC-DISP-1", "Dispatcher 2 ตัวทำงานพร้อมกัน 150 รายการ → ไม่ซ้ำ ไม่ตกหล่น · seq 1–150 (R-09)")
+def disp_1(c):
+    start(c, paused=True)
+    for b in range(5):
+        r = c.submit_api(texts(30, f"ชุด {b} ข้อ"))
+        expect(r["status"] == 201, f"batch {b}: HTTP {r['status']}")
+    log = LOG_DIR / "nginx_access.log"
+    second = compose("run", "-d", "--no-deps", "web")
+    expect(second.returncode == 0, f"second dispatcher: {second.stderr[-200:]}")
+    cid = second.stdout.strip().splitlines()[-1]
+    try:
+        for _ in range(40):
+            if int(_psql("SELECT count(DISTINCT client_addr) FROM pg_stat_activity WHERE datname = 'voc' AND client_addr IS NOT NULL AND application_name NOT LIKE 'psql%'")) >= 2:
+                break
+            time.sleep(0.5)
+        time.sleep(3)
+        before = log.stat().st_size if log.exists() else 0
+        c.page.goto(f"{BASE}/results")
+        sql = "SELECT count(*) FROM items WHERE state = 'PROCESSING'; SELECT pg_sleep(0.05);" * 60
+        probe = subprocess.Popen(["docker", "compose", *COMPOSE, "exec", "-T", "db", "psql", "-U", "voc", "-At", "-c", sql],
+                                 cwd=APP_DIR, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        time.sleep(0.7)
+        c.pause(False)
+        c.wait_results(150, timeout=60)
+        busy = max(int(x) for x in probe.communicate(timeout=30)[0].split() if x.isdigit())
+    finally:
+        subprocess.run(["docker", "rm", "-f", cid], capture_output=True)
+    time.sleep(1.5)
+    with log.open("rb") as f:
+        f.seek(before)
+        calls = sum("/v1/chat/completions" in ln for ln in f.read().decode("utf-8", "replace").splitlines())
+    seqs = _psql("SELECT count(DISTINCT seq) || ',' || min(seq) || ',' || max(seq) || ',' || max(attempts) || ',' || count(*) FILTER (WHERE status = 'OK') FROM items")
+    c.note(f"distinct seq,min,max,max attempts,OK = {seqs} · most items in progress {busy} (one dispatcher: 8) · NGINX requests {calls}")
+    expect(seqs == "150,1,150,1,150", seqs)
+    expect(calls == 150, f"{calls} requests for 150 items")
+    expect(busy > 8, f"at most {busy} in progress: the second dispatcher did not take work")
 
 
 @case("TC-RES-1", "ทุกแถวมีข้อมูลครบ · รายการใหม่อยู่บน")
@@ -1004,7 +1130,7 @@ def sec_1(c):
         + [(k, f"พบ {n} ครั้ง", n == 0) for k, n in sorted(hits.items())])
 
 
-@case("TC-GPU-1", "หลักฐานโหมด GPU: 200 คำขอ · 2 replica · request_id ตรงกับ NGINX (FR-06 · FR-19)")
+@case("TC-GPU-1", "หลักฐานโหมด GPU: 200 คำขอ · 2 replica พอร์ต 8001/8002 + LoRA · request_id ตรงกับ NGINX · ค่าคำขอตาม FR-06 (R-11)")
 def gpu_1(c):
     q = APP_DIR.parent / "results"
     pred = [json.loads(x) for x in (q / "quality" / "predictions.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -1015,8 +1141,17 @@ def gpu_1(c):
     ups = Counter(r["x_upstream"] for r in pred)
     conf = (q / "serving" / "nginx.conf").read_text(encoding="utf-8")
     same = sum(log.get(r["request_id"]) == r["x_upstream"] for r in pred)
+    args = [re.search(r"non-default args: (.*)", (q / "serving" / f"vllm_gpu{g}.log").read_text(encoding="utf-8", errors="replace"))[1] for g in (0, 1)]
+    lora = [f"'port': {8001 + g}" in a and "LoRAModulePath(name='voc'" in a and "'model': 'Qwen/Qwen3-4B-Instruct-2507'" in a for g, a in enumerate(args)]
+    src = (APP_DIR / "web" / "lib" / "dispatcher.ts").read_text(encoding="utf-8")
+    prompt = (q / "train" / "prompt.md").read_text(encoding="utf-8").strip()
+    used = "".join(m[1] for m in re.findall(r"(['\"])(.*?)\1(?= \+|;)", src.split("DEFAULT_SYSTEM_PROMPT =", 1)[1].split(";\n", 1)[0] + ";"))
+    body = [k for k in ("temperature: 0,", "max_tokens: 16,", "logprobs: true,", "top_logprobs: 1,") if k in src]
     _acl(c, "TC-GPU-1", "ไฟล์จากเครื่องเช่าใน hw/results", [
         ("คำขอใน predictions.jsonl", str(len(pred)), len(pred) == 200),
         ("แบ่งงานต่อ replica (≥ 20%)", str(dict(ups)), len(ups) == 2 and min(ups.values()) >= 40),
         ("request_id และ upstream ตรงกับ nginx_access.log", f"{same} / 200", same == 200),
-        ("nginx.conf", "least_conn · proxy_buffering off · X-Upstream", all(k in conf for k in ("least_conn", "proxy_buffering off", "X-Upstream")))])
+        ("nginx.conf", "least_conn · proxy_buffering off · X-Upstream", all(k in conf for k in ("least_conn", "proxy_buffering off", "X-Upstream", "server 127.0.0.1:8001", "server 127.0.0.1:8002"))),
+        ("vllm_gpu0.log · vllm_gpu1.log", "Qwen3-4B-Instruct-2507 + LoRA voc · พอร์ต 8001 · 8002", all(lora)),
+        ("ค่าคำขอใน dispatcher.ts", " ".join(body), len(body) == 4),
+        ("system prompt = results/train/prompt.md", f"{len(prompt)} ตัวอักษร", prompt == used)])

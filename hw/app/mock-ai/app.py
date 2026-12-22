@@ -100,6 +100,8 @@ async def chat_completions(request: Request):
         return JSONResponse(status_code=500, content={"error": {"message": "mock fail2"}})
 
     content, token_count, token_logprobs = _response_content(text)
+    if "badjson" in lower_text:  # test marker of our own: HTTP 200 with an answer that is not JSON (BR-G5)
+        content = "label: neg"
     model = body.get("model") or "voc"
     completion_id = "chatcmpl-" + uuid.uuid4().hex
     created = int(time.time())

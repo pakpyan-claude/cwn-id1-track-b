@@ -52,6 +52,8 @@ export function guardTestApi(req: Request): NextResponse | null {
   return null;
 }
 
+const NUL_MESSAGE = "มีอักขระ NUL (U+0000) ที่ระบบรับไม่ได้";
+
 /** อ่าน body เป็น object: JSON · form-urlencoded · multipart (ฟิลด์ข้อความ) · ว่าง → {} */
 export async function readBody(req: Request): Promise<Record<string, unknown>> {
   const type = (req.headers.get("content-type") ?? "").toLowerCase();
@@ -60,13 +62,14 @@ export async function readBody(req: Request): Promise<Record<string, unknown>> {
       const form = await req.formData();
       const out: Record<string, unknown> = {};
       for (const [k, v] of form.entries()) if (typeof v === "string") out[k] = v;
+      if (Object.values(out).some((v) => (v as string).includes("\u0000"))) throw new BadRequest(NUL_MESSAGE);
       return out;
     }
     const text = await req.text();
     if (!text.trim()) return {};
     const parsed: unknown = JSON.parse(text);
     // PostgreSQL text cannot store U+0000; reject it here instead of failing with 500
-    if (/\\u0000/.test(text) && JSON.stringify(parsed).includes("\\u0000")) throw new BadRequest("มีอักขระ NUL (U+0000) ที่ระบบรับไม่ได้");
+    if (/\\u0000/.test(text) && JSON.stringify(parsed).includes("\\u0000")) throw new BadRequest(NUL_MESSAGE);
     return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
   } catch (err) {
     if (err instanceof BadRequest) throw err;
