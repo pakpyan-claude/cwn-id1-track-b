@@ -1,0 +1,1080 @@
+{
+ "TC-R1-1": {
+  "id": "TC-R1-1",
+  "title": "`[[neg:79]] ส่งช้า` → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:79]] ส่งช้า -> WARN (neg 79 · attempts 1)"
+  ],
+  "seconds": 5.2,
+  "at_utc": "2026-12-22T08:13:22Z",
+  "video_s": 5.1,
+  "speed": 1.0,
+  "bytes": 348313
+ },
+ "TC-R1-2": {
+  "id": "TC-R1-2",
+  "title": "`[[neg:80]] ส่งช้า` → ALERT",
+  "verdict": "FAIL",
+  "detail": "[[neg:80]] ส่งช้า: status WARN, expected ALERT",
+  "notes": [
+   "[[neg:80]] ส่งช้า -> WARN (neg 80 · attempts 1)"
+  ],
+  "seconds": 4.1,
+  "at_utc": "2026-12-22T08:13:27Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 377389,
+  "gif": "test/evidence/bughunt/gif/TC-R1-2.gif"
+ },
+ "TC-R1-3": {
+  "id": "TC-R1-3",
+  "title": "`[[neg:81]] ส่งช้า` → ALERT",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:81]] ส่งช้า -> ALERT (neg 81 · attempts 1)"
+  ],
+  "seconds": 4.0,
+  "at_utc": "2026-12-22T08:13:32Z",
+  "video_s": 4.9,
+  "speed": 1.0,
+  "bytes": 371370
+ },
+ "TC-R2-1": {
+  "id": "TC-R2-1",
+  "title": "`[[q:10]] มีสีดำไหม` → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[q:10]] มีสีดำไหม -> WARN (q 10 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:13:37Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 456180
+ },
+ "TC-R2-2": {
+  "id": "TC-R2-2",
+  "title": "`[[q:99]] มีสีดำไหม` → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[q:99]] มีสีดำไหม -> WARN (q 99 · attempts 1)"
+  ],
+  "seconds": 4.0,
+  "at_utc": "2026-12-22T08:13:42Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 405274
+ },
+ "TC-R3-1": {
+  "id": "TC-R3-1",
+  "title": "`[[pos:49]] ใช้ได้` → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[pos:49]] ใช้ได้ -> WARN (pos 49 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:13:47Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 400693
+ },
+ "TC-R3-2": {
+  "id": "TC-R3-2",
+  "title": "`[[pos:50]] ใช้ได้` → OK",
+  "verdict": "FAIL",
+  "detail": "[[pos:50]] ใช้ได้: status WARN, expected OK",
+  "notes": [
+   "[[pos:50]] ใช้ได้ -> WARN (pos 50 · attempts 1)"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:13:52Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 427275,
+  "gif": "test/evidence/bughunt/gif/TC-R3-2.gif"
+ },
+ "TC-R3-3": {
+  "id": "TC-R3-3",
+  "title": "`[[pos:51]] ใช้ได้` → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[pos:51]] ใช้ได้ -> OK (pos 51 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:13:57Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 387952
+ },
+ "TC-R3-4": {
+  "id": "TC-R3-4",
+  "title": "`[[neu:49]] ใช้ได้` → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neu:49]] ใช้ได้ -> WARN (neu 49 · attempts 1)"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:14:02Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 449052
+ },
+ "TC-R3-5": {
+  "id": "TC-R3-5",
+  "title": "`[[neu:50]] ใช้ได้` → OK",
+  "verdict": "FAIL",
+  "detail": "[[neu:50]] ใช้ได้: status WARN, expected OK",
+  "notes": [
+   "[[neu:50]] ใช้ได้ -> WARN (neu 50 · attempts 1)"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:14:07Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 431183,
+  "gif": "test/evidence/bughunt/gif/TC-R3-5.gif"
+ },
+ "TC-R3-6": {
+  "id": "TC-R3-6",
+  "title": "`[[neu:51]] ใช้ได้` → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neu:51]] ใช้ได้ -> OK (neu 51 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:14:12Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 432291
+ },
+ "TC-R4-1": {
+  "id": "TC-R4-1",
+  "title": "`ดี` → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "ดี -> INVALID (neu 90 · attempts 1)"
+  ],
+  "seconds": 4.0,
+  "at_utc": "2026-12-22T08:14:17Z",
+  "video_s": 4.9,
+  "speed": 1.0,
+  "bytes": 400239
+ },
+ "TC-R4-2": {
+  "id": "TC-R4-2",
+  "title": "`ดีๆ` → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "ดีๆ -> OK (neu 90 · attempts 1)"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:14:21Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 437876
+ },
+ "TC-R4-3": {
+  "id": "TC-R4-3",
+  "title": "`ดีนะ` → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "ดีนะ -> OK (neu 90 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:14:26Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 409442
+ },
+ "TC-R4-4": {
+  "id": "TC-R4-4",
+  "title": "`[[xx:90]] ส่งช้า` → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[xx:90]] ส่งช้า -> INVALID (xx 90 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:14:30Z",
+  "video_s": 4.6,
+  "speed": 1.0,
+  "bytes": 394963
+ },
+ "TC-R4-5": {
+  "id": "TC-R4-5",
+  "title": "`[[NEG:85]] ส่งช้า` → ALERT",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[NEG:85]] ส่งช้า -> ALERT (neg 85 · attempts 1)"
+  ],
+  "seconds": 4.0,
+  "at_utc": "2026-12-22T08:14:35Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 417253
+ },
+ "TC-PRI-1": {
+  "id": "TC-PRI-1",
+  "title": "`[[neg:95]] แย` → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:95]] แย -> INVALID (neg 95 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:14:40Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 415821
+ },
+ "TC-PRI-2": {
+  "id": "TC-PRI-2",
+  "title": "`[[q:30]] ไง` → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[q:30]] ไง -> INVALID (q 30 · attempts 1)"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:14:45Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 418984
+ },
+ "TC-PRI-3": {
+  "id": "TC-PRI-3",
+  "title": "`[[neg:45]] ส่งช้า` → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:45]] ส่งช้า -> WARN (neg 45 · attempts 1)"
+  ],
+  "seconds": 3.7,
+  "at_utc": "2026-12-22T08:14:50Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 425000
+ },
+ "TC-MOCK-1": {
+  "id": "TC-MOCK-1",
+  "title": "`สินค้าถึงแล้ว` → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "สินค้าถึงแล้ว -> OK (neu 90 · attempts 1)"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:14:55Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 399270
+ },
+ "TC-MOCK-2": {
+  "id": "TC-MOCK-2",
+  "title": "`[[pos:100]] ดีมาก` → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[pos:100]] ดีมาก -> OK (pos 100 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:15:00Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 409972
+ },
+ "TC-MOCK-3": {
+  "id": "TC-MOCK-3",
+  "title": "`[[neg:0]] แย่มาก` → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:0]] แย่มาก -> WARN (neg 0 · attempts 1)"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:15:04Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 470735
+ },
+ "TC-G1-1": {
+  "id": "TC-G1-1",
+  "title": "29 บรรทัด → รับ 29 แถว",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 2.3,
+  "at_utc": "2026-12-22T08:15:08Z",
+  "video_s": 2.7,
+  "speed": 1.0,
+  "bytes": 789725
+ },
+ "TC-G1-2": {
+  "id": "TC-G1-2",
+  "title": "30 บรรทัด → รับ · สถานะสุดท้ายครบใน 60 วินาที",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "30 final in 2.8s"
+  ],
+  "seconds": 3.6,
+  "at_utc": "2026-12-22T08:15:12Z",
+  "video_s": 4.3,
+  "speed": 1.0,
+  "bytes": 1405995
+ },
+ "TC-G1-3": {
+  "id": "TC-G1-3",
+  "title": "31 บรรทัด → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: ชุดละไม่เกิน 30 ข้อความ กรุณาแบ่งส่ง (ได้รับ 31 ข้อความ)"
+  ],
+  "seconds": 3.7,
+  "at_utc": "2026-12-22T08:15:18Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 754158
+ },
+ "TC-G1-4": {
+  "id": "TC-G1-4",
+  "title": "ช่องว่างเปล่า → ปฏิเสธ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: กรุณาวางข้อความอย่างน้อย 1 บรรทัด"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:15:23Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 410342
+ },
+ "TC-G1-5": {
+  "id": "TC-G1-5",
+  "title": "1 บรรทัด → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 2.2,
+  "at_utc": "2026-12-22T08:15:26Z",
+  "video_s": 2.2,
+  "speed": 1.0,
+  "bytes": 274597
+ },
+ "TC-G1-6": {
+  "id": "TC-G1-6",
+  "title": "30 บรรทัด + ขึ้นบรรทัดใหม่ท้ายสุด 1 ครั้ง → รับ 30 แถว",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 4.2,
+  "at_utc": "2026-12-22T08:15:31Z",
+  "video_s": 4.2,
+  "speed": 1.0,
+  "bytes": 644627
+ },
+ "TC-G2-1": {
+  "id": "TC-G2-1",
+  "title": "499 ตัวอักษร → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.1,
+  "at_utc": "2026-12-22T08:15:36Z",
+  "video_s": 3.0,
+  "speed": 1.0,
+  "bytes": 758250
+ },
+ "TC-G2-2": {
+  "id": "TC-G2-2",
+  "title": "500 ตัวอักษร → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 2.2,
+  "at_utc": "2026-12-22T08:15:40Z",
+  "video_s": 2.3,
+  "speed": 1.0,
+  "bytes": 523205
+ },
+ "TC-G2-3": {
+  "id": "TC-G2-3",
+  "title": "501 ตัวอักษร + ข้อความปกติ → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: บรรทัดที่ 1 ยาวเกิน 500 ตัวอักษร ชุดนี้ยังไม่ถูกบันทึก · บรรทัดที่ 1"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:15:45Z",
+  "video_s": 5.0,
+  "speed": 1.0,
+  "bytes": 556115
+ },
+ "TC-G2-4": {
+  "id": "TC-G2-4",
+  "title": "ส่วนนำ + 500 ตัวอักษร → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.6,
+  "at_utc": "2026-12-22T08:15:50Z",
+  "video_s": 4.1,
+  "speed": 1.0,
+  "bytes": 661548
+ },
+ "TC-G2-5": {
+  "id": "TC-G2-5",
+  "title": "บรรทัดว่างตรงกลาง → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: บรรทัดที่ 2 ว่าง (ไม่รับบรรทัดว่าง) ชุดนี้ยังไม่ถูกบันทึก · บรรทัดที่ 2"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:15:55Z",
+  "video_s": 4.9,
+  "speed": 1.0,
+  "bytes": 487139
+ },
+ "TC-G2-6": {
+  "id": "TC-G2-6",
+  "title": "บรรทัดที่มีแต่ช่องว่าง → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: บรรทัดที่ 2 ว่าง (ไม่รับบรรทัดว่าง) ชุดนี้ยังไม่ถูกบันทึก · บรรทัดที่ 2"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-22T08:16:01Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 354823
+ },
+ "TC-G2-7": {
+  "id": "TC-G2-7",
+  "title": "สระและวรรณยุกต์นับตัวละ 1: 501 → ปฏิเสธ · 500 → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: บรรทัดที่ 1 ยาวเกิน 500 ตัวอักษร ชุดนี้ยังไม่ถูกบันทึก · บรรทัดที่ 1"
+  ],
+  "seconds": 4.7,
+  "at_utc": "2026-12-22T08:16:06Z",
+  "video_s": 5.0,
+  "speed": 1.0,
+  "bytes": 695624
+ },
+ "TC-G2-8": {
+  "id": "TC-G2-8",
+  "title": "1 ตัวอักษร → รับเข้าคิว แล้วได้ INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 4.6,
+  "at_utc": "2026-12-22T08:16:12Z",
+  "video_s": 6.1,
+  "speed": 1.0,
+  "bytes": 624353
+ },
+ "TC-G2-9": {
+  "id": "TC-G2-9",
+  "title": "อักขระ NUL → HTTP 400 ไม่ใช่ 500 · ไม่มีแถว (F2)",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.4,
+  "at_utc": "2026-12-22T08:16:17Z",
+  "video_s": 3.4,
+  "speed": 1.0,
+  "bytes": 300172
+ },
+ "TC-G3-1": {
+  "id": "TC-G3-1",
+  "title": "ด่วน 4 บรรทัด → รับ · data-urgent=true",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.2,
+  "at_utc": "2026-12-22T08:16:20Z",
+  "video_s": 3.4,
+  "speed": 1.0,
+  "bytes": 478814
+ },
+ "TC-G3-2": {
+  "id": "TC-G3-2",
+  "title": "ด่วน 5 บรรทัด → รับ · data-urgent=true",
+  "verdict": "FAIL",
+  "detail": "expected success, got error: ชุดด่วนมีได้ไม่เกิน 5 ข้อความ (ได้รับ 5 ข้อความ)",
+  "notes": [],
+  "seconds": 2.1,
+  "at_utc": "2026-12-22T08:16:24Z",
+  "video_s": 3.1,
+  "speed": 1.0,
+  "bytes": 436054,
+  "gif": "test/evidence/bughunt/gif/TC-G3-2.gif"
+ },
+ "TC-G3-3": {
+  "id": "TC-G3-3",
+  "title": "ด่วน 6 บรรทัด → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: ชุดด่วนมีได้ไม่เกิน 5 ข้อความ (ได้รับ 6 ข้อความ)"
+  ],
+  "seconds": 3.7,
+  "at_utc": "2026-12-22T08:16:28Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 397776
+ },
+ "TC-G4-1": {
+  "id": "TC-G4-1",
+  "title": "ปกติ 10 → ด่วน 5 → ด่วน 5 → ด่วน 4 : ปกติ 1",
+  "verdict": "FAIL",
+  "detail": "submit U5: HTTP 400 {'ok': False, 'rule': 'G3', 'code': 'URGENT_TOO_LARGE', 'error': 'ชุดด่วนมีได้ไม่เกิน 5 ข้อความ (ได้รับ 5 ข้อความ)'}",
+  "notes": [],
+  "seconds": 0.8,
+  "at_utc": "2026-12-22T08:16:30Z",
+  "video_s": 1.2,
+  "speed": 1.0,
+  "bytes": 138019,
+  "gif": "test/evidence/bughunt/gif/TC-G4-1.gif"
+ },
+ "TC-G4-2": {
+  "id": "TC-G4-2",
+  "title": "ด่วน 5 + ด่วน 5 ไม่มีปกติ → ด่วน 10 ติดกัน",
+  "verdict": "FAIL",
+  "detail": "submit U5: HTTP 400 {'ok': False, 'rule': 'G3', 'code': 'URGENT_TOO_LARGE', 'error': 'ชุดด่วนมีได้ไม่เกิน 5 ข้อความ (ได้รับ 5 ข้อความ)'}",
+  "notes": [],
+  "seconds": 1.0,
+  "at_utc": "2026-12-22T08:16:31Z",
+  "video_s": 1.3,
+  "speed": 1.0,
+  "bytes": 298859,
+  "gif": "test/evidence/bughunt/gif/TC-G4-2.gif"
+ },
+ "TC-G4-3": {
+  "id": "TC-G4-3",
+  "title": "ปกติ 3 → ด่วน 3 → ด่วน 3 · ปกติ 3",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "seq order UUUNNN (expected UUUNNN)"
+  ],
+  "seconds": 4.6,
+  "at_utc": "2026-12-22T08:16:36Z",
+  "video_s": 5.6,
+  "speed": 1.0,
+  "bytes": 873003
+ },
+ "TC-G4-4": {
+  "id": "TC-G4-4",
+  "title": "ปกติ 2 → ด่วน 5 → ด่วน 5",
+  "verdict": "FAIL",
+  "detail": "submit U5: HTTP 400 {'ok': False, 'rule': 'G3', 'code': 'URGENT_TOO_LARGE', 'error': 'ชุดด่วนมีได้ไม่เกิน 5 ข้อความ (ได้รับ 5 ข้อความ)'}",
+  "notes": [],
+  "seconds": 0.7,
+  "at_utc": "2026-12-22T08:16:38Z",
+  "video_s": 1.1,
+  "speed": 1.0,
+  "bytes": 473719,
+  "gif": "test/evidence/bughunt/gif/TC-G4-4.gif"
+ },
+ "TC-G5-1": {
+  "id": "TC-G5-1",
+  "title": "fail2 → ALERT · attempts 3 (อยู่ชุดเดียวกับ poison)",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:85]] fail2 ส่งช้ามาก=ALERT/3 · [[pos:90]] poison ดีมาก=ERROR/3 · [[q:70]] มีสีดำไหม=WARN/1 · สินค้าถึงแล้ว=OK/1"
+  ],
+  "seconds": 5.6,
+  "at_utc": "2026-12-22T08:16:45Z",
+  "video_s": 6.6,
+  "speed": 1.0,
+  "bytes": 772699
+ },
+ "TC-G5-2": {
+  "id": "TC-G5-2",
+  "title": "poison → ERROR · attempts 3 · mock ถูกเรียก 3 ครั้งพอดี",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:85]] fail2 ส่งช้ามาก=ALERT/3 · [[pos:90]] poison ดีมาก=ERROR/3 · [[q:70]] มีสีดำไหม=WARN/1 · สินค้าถึงแล้ว=OK/1",
+   "HTTP 500 lines in nginx_access.log: 5 (poison 3 + fail2 2)"
+  ],
+  "seconds": 6.1,
+  "at_utc": "2026-12-22T08:16:52Z",
+  "video_s": 6.7,
+  "speed": 1.0,
+  "bytes": 833759
+ },
+ "TC-G5-3": {
+  "id": "TC-G5-3",
+  "title": "รายการอื่นในชุดเดียวกัน → WARN · OK · attempts 1",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "[[neg:85]] fail2 ส่งช้ามาก=ALERT/3 · [[pos:90]] poison ดีมาก=ERROR/3 · [[q:70]] มีสีดำไหม=WARN/1 · สินค้าถึงแล้ว=OK/1"
+  ],
+  "seconds": 5.7,
+  "at_utc": "2026-12-22T08:16:59Z",
+  "video_s": 6.3,
+  "speed": 1.0,
+  "bytes": 721423
+ },
+ "TC-G5-4": {
+  "id": "TC-G5-4",
+  "title": "ส่ง poison ซ้ำ → รายการใหม่ ERROR · รายการเดิมไม่เปลี่ยน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "old ERROR/3 · new ERROR/3"
+  ],
+  "seconds": 7.8,
+  "at_utc": "2026-12-22T08:17:08Z",
+  "video_s": 9.3,
+  "speed": 1.0,
+  "bytes": 947772
+ },
+ "TC-G6-1": {
+  "id": "TC-G6-1",
+  "title": "P = 199 → รับทุกชุด · telemetry-pending 199",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "pending 199"
+  ],
+  "seconds": 3.2,
+  "at_utc": "2026-12-22T08:17:13Z",
+  "video_s": 4.2,
+  "speed": 1.0,
+  "bytes": 398038
+ },
+ "TC-G6-2": {
+  "id": "TC-G6-2",
+  "title": "P + n = 200 → รับ · pending 200",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "success HTTP 201 · pending 200"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:17:17Z",
+  "video_s": 4.9,
+  "speed": 1.0,
+  "bytes": 605547
+ },
+ "TC-G6-3": {
+  "id": "TC-G6-3",
+  "title": "P + n = 201 → 429 · Retry-After 60 · ไม่มีแถวใหม่",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error HTTP 429 Retry-After 60 rows 200: ระบบเต็ม ส่งใหม่ในอีก 1 นาที"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-22T08:17:20Z",
+  "video_s": 3.2,
+  "speed": 1.0,
+  "bytes": 462839
+ },
+ "TC-G6-4": {
+  "id": "TC-G6-4",
+  "title": "ที่ P = 200 ส่งด่วน 5 → รับ",
+  "verdict": "FAIL",
+  "detail": "urgent batch rejected at P=200: HTTP 400 ชุดด่วนมีได้ไม่เกิน 5 ข้อความ (ได้รับ 5 ข้อความ)",
+  "notes": [
+   "error HTTP 400"
+  ],
+  "seconds": 2.6,
+  "at_utc": "2026-12-22T08:17:24Z",
+  "video_s": 3.4,
+  "speed": 1.0,
+  "bytes": 523684,
+  "gif": "test/evidence/bughunt/gif/TC-G6-4.gif"
+ },
+ "TC-G6-5": {
+  "id": "TC-G6-5",
+  "title": "P + n = 209 → 429 · Retry-After 120",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:17:29Z",
+  "video_s": 3.7,
+  "speed": 1.0,
+  "bytes": 424373
+ },
+ "TC-G6-6": {
+  "id": "TC-G6-6",
+  "title": "P + n = 208 → 429 · Retry-After 60",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.5,
+  "at_utc": "2026-12-22T08:17:33Z",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 416051
+ },
+ "TC-G8-1": {
+  "id": "TC-G8-1",
+  "title": "เหตุผล 9 ตัวอักษร → ปฏิเสธ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 9 code points · accepted False เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร · status OK original OK"
+  ],
+  "seconds": 7.5,
+  "at_utc": "2026-12-22T08:17:41Z",
+  "video_s": 8.9,
+  "speed": 1.0,
+  "bytes": 773873
+ },
+ "TC-G8-2": {
+  "id": "TC-G8-2",
+  "title": "เหตุผล 10 ตัวอักษร → รับ · เก็บสถานะเดิม ผู้แก้ และเวลา",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 10 code points · accepted True  · status WARN original OK",
+   "history {\"id\": \"1\", \"old_status\": \"OK\", \"new_status\": \"WARN\", \"reason\": \"ลูกค้าประช\", \"reviewer\": \"reviewer1\", \"created_at\": \"2026-12-22T08:17:46.765Z\"}"
+  ],
+  "seconds": 10.0,
+  "at_utc": "2026-12-22T08:17:53Z",
+  "video_s": 10.5,
+  "speed": 1.0,
+  "bytes": 909912
+ },
+ "TC-G8-3": {
+  "id": "TC-G8-3",
+  "title": "เหตุผล 11 ตัวอักษร → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 11 code points · accepted True  · status WARN original OK"
+  ],
+  "seconds": 7.3,
+  "at_utc": "2026-12-22T08:18:01Z",
+  "video_s": 8.7,
+  "speed": 1.0,
+  "bytes": 741784
+ },
+ "TC-G8-4": {
+  "id": "TC-G8-4",
+  "title": "เหตุผล 8 ตัวอักษร + ช่องว่างหัวท้าย → ปฏิเสธ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 8 code points · accepted False เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร · status OK original OK"
+  ],
+  "seconds": 7.4,
+  "at_utc": "2026-12-22T08:18:10Z",
+  "video_s": 8.8,
+  "speed": 1.0,
+  "bytes": 801918
+ },
+ "TC-G8-5": {
+  "id": "TC-G8-5",
+  "title": "staff1 → ไม่มีปุ่มแก้ผล · API 403",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 5.8,
+  "at_utc": "2026-12-22T08:18:17Z",
+  "video_s": 6.2,
+  "speed": 1.0,
+  "bytes": 467177
+ },
+ "TC-G8-6": {
+  "id": "TC-G8-6",
+  "title": "admin1 → API แก้ผล 403",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 5.7,
+  "at_utc": "2026-12-22T08:18:24Z",
+  "video_s": 7.0,
+  "speed": 1.0,
+  "bytes": 487197
+ },
+ "TC-G8-7": {
+  "id": "TC-G8-7",
+  "title": "กล่องแก้ผลแสดงผลเดิม ALERT · neg · 85",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "dialog ['ALERT', 'neg', '85']"
+  ],
+  "seconds": 4.6,
+  "at_utc": "2026-12-22T08:18:29Z",
+  "video_s": 5.9,
+  "speed": 1.0,
+  "bytes": 511898
+ },
+ "TC-G8-8": {
+  "id": "TC-G8-8",
+  "title": "แก้ซ้ำ 2 ครั้ง → สถานะเดิมยังเป็นผลแรกของระบบ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "status WARN original OK"
+  ],
+  "seconds": 9.4,
+  "at_utc": "2026-12-22T08:18:39Z",
+  "video_s": 10.8,
+  "speed": 1.0,
+  "bytes": 936137
+ },
+ "TC-G9-1": {
+  "id": "TC-G9-1",
+  "title": "OK 3 · WARN 2 → 60.0 · none",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 60.0 · alert none · total 5 · [3, 2, 0, 0, 0]"
+  ],
+  "seconds": 4.4,
+  "at_utc": "2026-12-22T08:18:45Z",
+  "video_s": 4.7,
+  "speed": 1.0,
+  "bytes": 518795
+ },
+ "TC-G9-2": {
+  "id": "TC-G9-2",
+  "title": "OK 82 · WARN 55 → 59.9 · red",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 59.9 · alert red · total 137 · [82, 55, 0, 0, 0]"
+  ],
+  "seconds": 7.5,
+  "at_utc": "2026-12-22T08:18:54Z",
+  "video_s": 7.9,
+  "speed": 1.0,
+  "bytes": 1458187
+ },
+ "TC-G9-3": {
+  "id": "TC-G9-3",
+  "title": "OK 83 · WARN 55 → 60.1 · none",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 60.1 · alert none · total 138 · [83, 55, 0, 0, 0]"
+  ],
+  "seconds": 9.3,
+  "at_utc": "2026-12-22T08:19:05Z",
+  "video_s": 9.8,
+  "speed": 1.0,
+  "bytes": 1940864
+ },
+ "TC-G9-4": {
+  "id": "TC-G9-4",
+  "title": "OK 1 · WARN 15 → 6.3 · red",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 6.3 · alert red · total 16 · [1, 15, 0, 0, 0]"
+  ],
+  "seconds": 4.2,
+  "at_utc": "2026-12-22T08:19:11Z",
+  "video_s": 4.6,
+  "speed": 1.0,
+  "bytes": 1132841
+ },
+ "TC-G9-5": {
+  "id": "TC-G9-5",
+  "title": "INVALID 2 · ERROR 1 → NA · none",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate NA · alert none · total 3 · [0, 0, 0, 2, 1]"
+  ],
+  "seconds": 4.9,
+  "at_utc": "2026-12-22T08:19:18Z",
+  "video_s": 5.4,
+  "speed": 1.0,
+  "bytes": 712004
+ },
+ "TC-G9-6": {
+  "id": "TC-G9-6",
+  "title": "OK 3 · WARN 1 · ALERT 1 · INVALID 4 · ERROR 1 → 60.0 · none",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 60.0 · alert none · total 10 · [3, 1, 1, 4, 1]"
+  ],
+  "seconds": 4.9,
+  "at_utc": "2026-12-22T08:19:24Z",
+  "video_s": 5.4,
+  "speed": 1.0,
+  "bytes": 762124
+ },
+ "TC-G9-7": {
+  "id": "TC-G9-7",
+  "title": "แก้ OK 1 รายการเป็น WARN → 40.0 · แดง",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "after override U1 ok_rate 40.0 · alert red"
+  ],
+  "seconds": 5.9,
+  "at_utc": "2026-12-22T08:19:31Z",
+  "video_s": 6.4,
+  "speed": 1.0,
+  "bytes": 1073778
+ },
+ "TC-G9-8": {
+  "id": "TC-G9-8",
+  "title": "U2 ไม่ส่ง → total 0 · NA · ไม่แดง",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U2 {'rate': 'NA', 'alert': 'none', 'total': '0', 'date': '2026-12-22', 'n': [0, 0, 0, 0, 0]}"
+  ],
+  "seconds": 2.6,
+  "at_utc": "2026-12-22T08:19:34Z",
+  "video_s": 3.2,
+  "speed": 1.0,
+  "bytes": 461798
+ },
+ "TC-G9-9": {
+  "id": "TC-G9-9",
+  "title": "วันของรายการตามเวลาไทย: 16:59:59Z · 17:00:00Z · 17:00:01Z",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.1,
+  "at_utc": "2026-12-22T08:19:38Z",
+  "video_s": 2.9,
+  "speed": 1.0,
+  "bytes": 249033
+ },
+ "TC-G11-1": {
+  "id": "TC-G11-1",
+  "title": "ดาวน์โหลด CSV → หัวคอลัมน์และแถว U1 ตรงกับรายงาน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 7.7,
+  "at_utc": "2026-12-22T08:19:46Z",
+  "video_s": 8.3,
+  "speed": 1.0,
+  "bytes": 1053888
+ },
+ "TC-G12-1": {
+  "id": "TC-G12-1",
+  "title": "staff2 ไม่เห็นผลของ U1 ทั้งในหน้าและ API รายการเดี่ยว",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "staff2 rows 0 · GET U1 item HTTP 403"
+  ],
+  "seconds": 4.7,
+  "at_utc": "2026-12-22T08:19:52Z",
+  "video_s": 6.3,
+  "speed": 1.0,
+  "bytes": 616444
+ },
+ "TC-G12-2": {
+  "id": "TC-G12-2",
+  "title": "admin1 เปิด /submit และเรียก API ส่งชุด → ถูกกัน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "เปิด /submit: HTTP 200 · /login · POST /api/batches: HTTP 403"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-22T08:19:57Z",
+  "video_s": 4.2,
+  "speed": 1.0,
+  "bytes": 335039
+ },
+ "TC-G12-3": {
+  "id": "TC-G12-3",
+  "title": "admin1 เห็น /telemetry · ไม่มีข้อความลูกค้า",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "upstream rows 1 · text in page False · in API False"
+  ],
+  "seconds": 5.8,
+  "at_utc": "2026-12-22T08:20:04Z",
+  "video_s": 6.4,
+  "speed": 1.0,
+  "bytes": 589901
+ },
+ "TC-G12-4": {
+  "id": "TC-G12-4",
+  "title": "staff1 เปิด /telemetry และ /report → ถูกกัน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "เปิด /telemetry: HTTP 200 · /login · เปิด /report: HTTP 200 · /login · GET /api/telemetry: HTTP 403 · GET /api/report: HTTP 403 · GET /api/report/csv: HTTP 403"
+  ],
+  "seconds": 4.5,
+  "at_utc": "2026-12-22T08:20:09Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 306283
+ },
+ "TC-G12-5": {
+  "id": "TC-G12-5",
+  "title": "reviewer1 เห็นทั้ง U1 และ U2 · ส่งงานไม่ได้",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "units ['U1', 'U2'] · POST /api/batches HTTP 403"
+  ],
+  "seconds": 3.0,
+  "at_utc": "2026-12-22T08:20:13Z",
+  "video_s": 4.4,
+  "speed": 1.0,
+  "bytes": 359981
+ },
+ "TC-G12-6": {
+  "id": "TC-G12-6",
+  "title": "ไม่ล็อกอิน เปิด /results → /login · API 401",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "url http://127.0.0.1:3433/login · API HTTP 401"
+  ],
+  "seconds": 1.6,
+  "at_utc": "2026-12-22T08:20:15Z",
+  "video_s": 3.1,
+  "speed": 1.0,
+  "bytes": 157922
+ },
+ "TC-G12-7": {
+  "id": "TC-G12-7",
+  "title": "admin1 เปิด /results และ /report → ถูกกัน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "เปิด /results: HTTP 200 · /login · เปิด /report: HTTP 200 · /login · GET /api/results: HTTP 403 · GET /api/report: HTTP 403"
+  ],
+  "seconds": 4.6,
+  "at_utc": "2026-12-22T08:20:20Z",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 453325
+ }
+}

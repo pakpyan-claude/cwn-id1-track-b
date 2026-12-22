@@ -19,6 +19,11 @@ export function fail(status: number, error: string, extra: Record<string, unknow
   return json({ error, ...extra }, status, headers);
 }
 
+/** 303 ด้วย path สัมพัทธ์: ใน container req.url เป็น http://0.0.0.0:3000 ซึ่งเบราว์เซอร์เปิดไม่ได้ */
+export function seeOther(path: string): NextResponse {
+  return new NextResponse(null, { status: 303, headers: { ...NO_STORE, Location: path } });
+}
+
 export type Authorized = { ok: true; session: Session } | { ok: false; response: NextResponse };
 
 /** G12 · ตรวจ session และสิทธิ์ของ action · ใช้ทุก API ที่ต้องล็อกอิน */

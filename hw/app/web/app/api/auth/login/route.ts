@@ -4,9 +4,8 @@
  * ส่งแบบ HTML form (urlencoded) → 303 ไป home ของบทบาท หรือ /login?error=1
  * รหัสผ่านตรวจใน PostgreSQL ด้วย pgcrypto crypt() (hash bcrypt ที่ seed ไว้ใน schema.sql)
  */
-import { NextResponse } from "next/server";
 import { query } from "../../_lib/db";
-import { fail, handler, json, readBody } from "../../_lib/http";
+import { fail, handler, json, readBody, seeOther } from "../../_lib/http";
 import { SESSION_COOKIE, SESSION_TTL_SEC, createSessionToken, homeFor, sessionCookieOptions } from "../../_lib/session";
 import type { Role } from "../../../../lib/rules";
 
@@ -27,14 +26,14 @@ export const POST = handler(async (req: Request) => {
     : [];
 
   if (rows.length !== 1) {
-    if (isForm) return NextResponse.redirect(new URL("/login?error=1", req.url), 303);
+    if (isForm) return seeOther("/login?error=1");
     return fail(401, "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง");
   }
   const u = rows[0];
   const token = await createSessionToken({ uid: u.id, username: u.username, role: u.role, unit: u.unit });
   const home = homeFor(u.role);
   const res = isForm
-    ? NextResponse.redirect(new URL(home, req.url), 303)
+    ? seeOther(home)
     : json({ user: { id: u.id, username: u.username, role: u.role, unit: u.unit }, home });
   res.cookies.set(SESSION_COOKIE, token, { ...sessionCookieOptions, maxAge: SESSION_TTL_SEC });
   return res;
