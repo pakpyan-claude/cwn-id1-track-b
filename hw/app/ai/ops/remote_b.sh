@@ -51,7 +51,7 @@ recorder)
 setup)
   read -r HF_TOKEN; export HF_TOKEN
   test "$(cat ~/hw/PHASE)" = setup
-  apt-get update -qq && apt-get install -y -qq curl nginx unzip git >/dev/null
+  apt-get update -qq && apt-get install -y -qq curl nginx unzip git gcc libc6-dev ffmpeg >/dev/null
   service nginx stop >/dev/null 2>&1 || true
   pip install -q uv
   uv pip install --system -q "vllm==${VLLM_VERSION}" peft datasets matplotlib aiohttp "huggingface_hub[cli]" 2>&1 | tail -3
@@ -94,7 +94,7 @@ serve)
   nginx -t -c "$APP/ai/serve/nginx_$CFG.conf" && nginx -c "$APP/ai/serve/nginx_$CFG.conf"
   PORTS=8001; [ "$CFG" = c3 ] && PORTS="8001 8002"
   for p in $PORTS; do   # each replica loads the model (~1-3 min); 5 min cap
-    for i in $(seq 1 150); do curl -sf -o /dev/null http://127.0.0.1:$p/health && break; sleep 2; done
+    for i in $(seq 1 150); do curl -sf -o /dev/null http://127.0.0.1:$p/health && break; kill -0 "$(cat "$SERVING/vllm_gpu$((p - 8001)).pid")" 2>/dev/null || break; sleep 2; done
     curl -sf -o /dev/null http://127.0.0.1:$p/health && echo "replica :$p up" || { echo "replica :$p NOT up"; tail -20 "$SERVING"/vllm_gpu$((p - 8001)).log; exit 1; }
   done
   curl -s -D - -o /dev/null http://127.0.0.1:8080/healthz | grep -iE "^HTTP|^x-upstream"
