@@ -1,6 +1,6 @@
 # PROMPTS · VoiceOfCustomer (แทร็ก B ข้อ 2)
 
-พรอมต์ที่ใช้จริงในแต่ละขั้น · คำตอบของ AI เก็บใน `hw/results/answers/` · เครื่องมือ: Claude Code (Claude Opus 5.5)
+พรอมต์ที่ใช้จริงในแต่ละขั้น · คำตอบของ AI เก็บใน `hw/results/answers/` · เครื่องมือ: Claude Code (Claude Opus 5.5 · ระยะ D–E ใช้ Opus 5.6)
 
 ## ระยะ A · Requirement และ Design
 
@@ -82,3 +82,71 @@ dagplan.py report voiceofcustomer
 บริบทที่ให้ AI ใช้: checklist ข้อ "ซ้อมเทรน 1 epoch, eval, loadgen, dashboard กับ mock หรือข้อมูลชุดเล็ก" · หัวข้อ "การวัด Serving" · "รูปแบบล็อก NGINX" · "รูปแบบของไฟล์ผล" ในโจทย์กลาง
 
 ผลและบั๊กที่แก้: `results/answers/S3-rehearsal.md`
+
+## เตรียมก่อนเช่า (Step 5 prep)
+
+```text
+เริ่มเตรียมแทร็ก B และยังไม่ได้เช่าจริง ช่วยคำนวนเวลาและที่เช่า gpu ได้ในราคา $2.21 พอมีทางออกไหม
+```
+
+```text
+Start prep
+```
+
+ผล: สคริปต์ปฏิบัติการ `app/ai/ops/` · `ai/train/eval_hidden.py` · ซ้อมกับ vLLM 0.34 แล้วแก้ 6 จุดก่อนเช่า ([results/answers/S3-rehearsal.md](results/answers/S3-rehearsal.md))
+
+## ระยะ M และ C บนเครื่องที่เช่า
+
+```text
+เตรียมพร้อมแล้ว เริ่มเช่า ได้เลย
+```
+
+```text
+ทำแบบที่ 3 กับ failover ต่อได้เลย
+```
+
+บริบทที่ให้ AI ใช้: `app/ai/ops/RUNBOOK-B.md` · หัวข้อ "ระบบหลักฐาน" "การวัดคุณภาพบนชุดวัดผลลับ" "การวัด Serving" ในโจทย์กลาง · ไฟล์โจทย์ข้อ 2 · ผู้สอบยืนยันก่อนเช่าและเลือกเครื่องเอง
+
+ผล: `results/train/` · `results/quality/` · `results/serving/` · `results/deploy/E2E.md` · `evidence/gif/gpu-*.gif` · คำตอบ [M1-M4](results/answers/M1-M4.md) · [C1-C5](results/answers/C1-C5.md)
+
+### ปัญหาที่เจอบนเครื่องเช่าและวิธีแก้
+
+| ปัญหา | แก้ |
+|---|---|
+| ไลบรารี Brotli ใน image เก่าเกินไป | ติดตั้ง `brotli` · `brotlicffi` รุ่นใหม่ในขั้น setup |
+| vLLM เปิดไม่ขึ้นเพราะไม่มี `gcc` | ติดตั้ง `gcc` · `libc6-dev` |
+| NGINX ไม่เริ่มเพราะ API key ยาวกว่า bucket ของ `map` | `map_hash_bucket_size 256` |
+| สคริปต์รอไม่จบเมื่อ replica ตาย | หยุดรอทันทีที่ process หาย |
+| API key ที่ส่งจาก Windows มี `\r` ต่อท้าย ทำให้รอบอัด GIF error 100% | ตัด `\r` แล้วรันใหม่ · เก็บรอบที่เสียไว้และอธิบายใน SERVING.md |
+
+## หลังคืนเครื่อง · COMPARE และ SERVING (M4 · C5)
+
+```text
+เขียนต่อเลย
+```
+
+ผล: `results/serving/SERVING.md` · `results/train/COMPARE.md` · คำนวณตัวชี้วัด Validation ซ้ำด้วยสคริปต์แยก
+
+## ระยะ D (โหมดจำลอง)
+
+```text
+เริ่มระยะ D ได้เลย
+```
+
+```text
+ส่งให้ Codex เลย
+```
+
+D3 ใช้ Codex บัญชี `cyolo1` ผ่านสกิล `cyolo` · พรอมต์ที่ส่งให้ผู้ตรวจ: [prompt.txt](test/evidence/plan-review/prompt.txt)
+
+ผล: `test/` ทั้งโฟลเดอร์ · `evidence/gif/TC-*.gif` · คำตอบ [D1-D5](results/answers/D1-D5.md)
+
+ปัญหาสำคัญที่เจอและแก้: `.gitignore` กันหน้า `/results` ออกจาก repository · NGINX โหมดจำลองนับ HTTP 500 เป็นเซิร์ฟเวอร์ล่ม · ออกจากระบบแล้วไปหน้าที่เปิดไม่ได้ (ครบทุกข้อใน [EXPLORATION.md](test/EXPLORATION.md))
+
+## ระยะ E · ปิดงาน
+
+```text
+เขียนต่อเลย
+```
+
+ผล: ไฟล์ปิดงานบน `evidence-live` · `results/cost.md` · `DELIVERY.md` · คำตอบ [E1-E3](results/answers/E1-E3.md)
