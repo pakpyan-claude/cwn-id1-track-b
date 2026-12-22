@@ -64,7 +64,7 @@ def to_gif(video: Path, out: Path, seconds: float, start: float = 0.0) -> None:
               f"[s1][p]paletteuse")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", str(video),
                         "-t", f"{min(seconds, 20):.2f}", "-vf", vf, str(out)], check=True)
-        if out.stat().st_size <= 3 * 1024 * 1024:
+        if out.stat().st_size <= 3_000_000:
             break
     print(f"wrote {out} ({out.stat().st_size // 1024} KB)", flush=True)
 

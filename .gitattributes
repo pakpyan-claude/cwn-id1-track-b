@@ -7,3 +7,7 @@
 *.pt binary
 *.gz binary
 *.zip binary
+# Rental results are hashed in heartbeat.jsonl: never convert line endings.
+hw/results/quality/** -text
+hw/results/serving/** -text
+hw/results/train/** -text

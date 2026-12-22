@@ -1,0 +1,31 @@
+{
+  "baseline": {
+    "n": 800,
+    "macro_f1": 0.407,
+    "recall_neg": 0.757,
+    "accuracy_pct": 46.1,
+    "per_class_f1": {
+      "pos": 0.399,
+      "neu": 0.404,
+      "neg": 0.707,
+      "q": 0.119
+    },
+    "invalid": 0,
+    "errors": 0
+  },
+  "trained": {
+    "n": 800,
+    "macro_f1": 0.597,
+    "recall_neg": 0.702,
+    "accuracy_pct": 70.9,
+    "per_class_f1": {
+      "pos": 0.473,
+      "neu": 0.768,
+      "neg": 0.732,
+      "q": 0.417
+    },
+    "invalid": 0,
+    "errors": 0
+  },
+  "delta_macro_f1": 0.19
+}

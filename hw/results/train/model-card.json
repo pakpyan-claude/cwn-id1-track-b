@@ -1,0 +1,35 @@
+{
+  "tag": "hw-1b-m8nn37",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "train_seconds": 910.3,
+  "best_epoch": 2,
+  "selected_checkpoint": "checkpoint-500",
+  "val_metric": 0.6,
+  "val_loss": 0.093372,
+  "method": "lora",
+  "lora_rank": 16,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "bd93ea7a5575254827b335a9ea23420a18fd3a320d49458f4824d432eed25ff4",
+      "bytes": 122458420
+    }
+  ],
+  "adapter_files": [
+    {
+      "name": "adapter/README.md",
+      "sha256": "3c85fcee1668bd9213864f9228514805c44b25f434625508ff3071c3f5433d21",
+      "bytes": 5386
+    },
+    {
+      "name": "adapter/adapter_config.json",
+      "sha256": "a455603e82b7392d5e88b9b6c3a234724d7177825bac2b48f65341c49ce811ee",
+      "bytes": 1206
+    },
+    {
+      "name": "adapter/adapter_model.safetensors",
+      "sha256": "69ddd53d95a1ecb31a155179ca98321de27e277bad7eb317ca54c059c8292b10",
+      "bytes": 132187888
+    }
+  ]
+}
