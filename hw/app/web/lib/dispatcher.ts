@@ -506,7 +506,8 @@ export function splitUpstreams(header: string | null | undefined): string[] {
   return header
     .split(/[,\s]+/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 0 && s !== "-" && s !== ":");
+    // only host:port peers: when no server is up NGINX reports the group name (mock_ai), which is not a server
+    .filter((s) => /^[^\s:]+:\d+$/.test(s));
 }
 
 /**

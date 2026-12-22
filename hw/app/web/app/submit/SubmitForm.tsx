@@ -4,7 +4,7 @@
  * POST /api/batches {text, urgent} · ปฏิเสธ (400 G1/G2/G3 · 429 G6) → แสดงข้อความใน submit-error
  * สำเร็จ → ไป /results
  */
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 interface Reject {
   error?: string;
@@ -18,12 +18,15 @@ export default function SubmitForm({ unit }: { unit: string | null }) {
   const [urgent, setUrgent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // `busy` disables the button only after React re-renders; the ref blocks a second click in the same frame
+  const inFlight = useRef(false);
 
   const count = text.split(/\r\n|\r|\n/).filter((l) => l.trim() !== "").length;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setError(null);
     try {
@@ -45,12 +48,14 @@ export default function SubmitForm({ unit }: { unit: string | null }) {
           if (ra && !msg.includes("นาที")) msg += ` · ส่งใหม่ในอีก ${Math.ceil(ra / 60)} นาที`;
         }
         setError(msg);
+        inFlight.current = false;
         setBusy(false);
         return;
       }
       window.location.assign("/results");
     } catch {
       setError("ติดต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง");
+      inFlight.current = false;
       setBusy(false);
     }
   }

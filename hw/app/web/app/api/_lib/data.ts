@@ -10,6 +10,7 @@
  *   buildStamp()    GET  /api/build            build-stamp
  *   resetAll() · setPaused()  API ทดสอบ
  */
+import { readFileSync } from "node:fs";
 import {
   checkPendingCap,
   reportRow,
@@ -369,9 +370,27 @@ export interface BuildStamp {
   instance_id: string | null;
 }
 
+/** HEAD of a git dir without the git binary (docker-compose.yml mounts the repo's .git read-only at /repo-git). */
+function readGitHead(dir: string): string {
+  try {
+    const head = readFileSync(`${dir}/HEAD`, "utf8").trim();
+    if (!head.startsWith("ref:")) return head;
+    const ref = head.slice(4).trim();
+    try {
+      return readFileSync(`${dir}/${ref}`, "utf8").trim();
+    } catch {
+      const line = readFileSync(`${dir}/packed-refs`, "utf8").split("\n").find((l) => l.trim().endsWith(` ${ref}`));
+      return line ? line.split(" ")[0] : "";
+    }
+  } catch {
+    return "";
+  }
+}
+
 export function buildStamp(now: Date = new Date()): BuildStamp {
   const env = process.env;
-  const commit = env.GIT_COMMIT || env.COMMIT_SHA || env.SOURCE_COMMIT || env.GITHUB_SHA || "unknown";
+  const fromEnv = [env.GIT_COMMIT, env.COMMIT_SHA, env.SOURCE_COMMIT, env.GITHUB_SHA].find((v) => v && v !== "unknown");
+  const commit = fromEnv || readGitHead(env.GIT_DIR_MOUNT || "/repo-git") || "unknown";
   const aiMode = env.AI_MODE || "mock";
   return {
     student_tag: env.STUDENT_TAG || "hw-1b-m8nn37",
@@ -389,7 +408,10 @@ export function buildStamp(now: Date = new Date()): BuildStamp {
  * ไม่ RESTART IDENTITY ของ items: worker ที่ยังถือรายการเก่าค้างอยู่จะได้ไม่เขียนทับรายการใหม่ที่ได้ id ซ้ำ
  */
 export async function resetAll(): Promise<{ paused: boolean; next_seq: number; urgent_streak: number }> {
+  // workers lock dispatcher_state before items; take the locks in the same order so a reset cannot deadlock
   return withTx(async (c) => {
+    await c.query("INSERT INTO dispatcher_state (id, paused, next_seq, urgent_streak) VALUES (1, false, 1, 0) ON CONFLICT (id) DO NOTHING");
+    await c.query("SELECT 1 FROM dispatcher_state WHERE id = 1 FOR UPDATE");
     await c.query("TRUNCATE overrides, items, batches, upstream_stats, mock_attempts");
     const r = await c.query<{ paused: boolean; next_seq: number; urgent_streak: number }>(
       `INSERT INTO dispatcher_state (id, paused, next_seq, urgent_streak) VALUES (1, false, 1, 0)

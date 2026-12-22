@@ -20,6 +20,9 @@ services:
       DISPATCHER_AUTOSTART: ${DISPATCHER_AUTOSTART:-1}
       GIT_COMMIT: ${GIT_COMMIT:-unknown}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+    volumes:
+      # build-stamp reads the short commit from HEAD
+      - ../../.git:/repo-git:ro
     ports:
       - "3430:3000"
     depends_on:

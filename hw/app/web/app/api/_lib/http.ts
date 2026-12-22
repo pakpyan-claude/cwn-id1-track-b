@@ -60,8 +60,11 @@ export async function readBody(req: Request): Promise<Record<string, unknown>> {
     const text = await req.text();
     if (!text.trim()) return {};
     const parsed: unknown = JSON.parse(text);
+    // PostgreSQL text cannot store U+0000; reject it here instead of failing with 500
+    if (/\\u0000/.test(text) && JSON.stringify(parsed).includes("\\u0000")) throw new BadRequest("มีอักขระ NUL (U+0000) ที่ระบบรับไม่ได้");
     return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
-  } catch {
+  } catch (err) {
+    if (err instanceof BadRequest) throw err;
     throw new BadRequest("รูปแบบข้อมูลที่ส่งมาไม่ถูกต้อง");
   }
 }
