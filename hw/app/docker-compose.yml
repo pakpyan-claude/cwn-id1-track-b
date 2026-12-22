@@ -1,3 +1,6 @@
+# own project name: track A's folder is also called app, so both would share containers and the database
+name: voc-b
+
 services:
   web:
     build:
@@ -16,6 +19,7 @@ services:
       SCHEMA_FILE: /app/db/schema.sql
       DISPATCHER_AUTOSTART: ${DISPATCHER_AUTOSTART:-1}
       GIT_COMMIT: ${GIT_COMMIT:-unknown}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
     ports:
       - "3430:3000"
     depends_on:

@@ -43,6 +43,6 @@ async function loadEval(key,kind){try{const txt=await getText(endpoints[kind]())
 async function loadAllEval(){const [b,t]=await Promise.all([loadEval('baseline','baseline'),loadEval('trained','trained')]);const total=Math.max(200,b?.rows||0,t?.rows||0);el('total').textContent=total;el('btotal').textContent=total;el('ttotal').textContent=total;el('done').textContent=Math.max(b?.answered||0,t?.answered||0);el('total').textContent=total;el('progress').style.width=`${Math.min(100,(+(el('done').textContent)/total)*100)}%`;el('errors').textContent=(b?.errors||0)+(t?.errors||0)}
 function loadVast(){const u=endpoints.vast();if(!u)return;const im=el('vastshot');im.onload=()=>{im.hidden=false;el('vastplaceholder').hidden=true;setState('vaststate','latest screenshot · privacy filtered')};im.onerror=()=>setState('vaststate','screenshot endpoint unavailable',true);im.src=u+(u.includes('?')?'&':'?')+'_='+Date.now()}
 async function refresh(){await Promise.all([loadGPU(),loadLogs(),loadAllEval(),loadMeta()]);el('updated').textContent=`updated ${new Date().toISOString().slice(11,19)}Z`}
-if(endpoints.vast())loadVast();refresh();setInterval(refresh,5000);window.addEventListener('resize',drawChart);
+if(endpoints.vast()){loadVast();setInterval(loadVast,5000)}refresh();setInterval(refresh,5000);window.addEventListener('resize',drawChart);
 })();
 </script></body></html>
