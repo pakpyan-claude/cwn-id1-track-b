@@ -99,7 +99,7 @@ ssh -i "$KIT/devtoolSSH" -p $P -N -L 18080:127.0.0.1:8080 root@$H         # แ�
 $SSH 'echo load > ~/hw/PHASE'
 for c in c1 c2 c3; do
   echo "$AIK" | $SSH "bash ~/remote_b.sh serve $c"
-  echo "$AIK" | $SSH "read -r AI_API_KEY; export AI_API_KEY; cd ~/hw && python3 app/ai/loadgen/loadgen.py --config $c --manifest ~/hidden_eval/manifest.csv --input-dir ~/hidden_eval"
+  echo "$AIK" | $SSH "ulimit -n 65535; read -r AI_API_KEY; export AI_API_KEY; cd ~/hw && python3 app/ai/loadgen/loadgen.py --config $c --manifest ~/hidden_eval/manifest.csv --input-dir ~/hidden_eval"
 done
 ```
 loadgen หยุดไล่ระดับเองเมื่อผิด SLO (p95 ttft ≤ 2,000 ms · p5 speed ≥ 15 tok/s · error < 1%)

@@ -28,7 +28,7 @@ stop_all() {
   done
   nginx -s quit 2>/dev/null || true
   for i in $(seq 1 60); do
-    nvidia-smi --query-compute-apps=pid --format=csv,noheader | grep -q . || break
+    [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || break   # no pipe: pipefail + grep -q ends the wait early
     sleep 2
   done
 }
