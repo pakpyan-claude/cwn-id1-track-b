@@ -55,6 +55,8 @@ setup)
   service nginx stop >/dev/null 2>&1 || true
   pip install -q uv
   uv pip install --system -q "vllm==${VLLM_VERSION}" peft datasets matplotlib aiohttp "huggingface_hub[cli]" 2>&1 | tail -3
+  # The image ships Brotli 1.1.0; the HF client needs a newer one ("process() takes no keyword arguments").
+  uv pip install --system -q -U brotli brotlicffi
   python3 -c "import vllm, torch, transformers, peft; print('vllm', vllm.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"
   [ -d ~/repo ] || git clone -q "$REPO" ~/repo
   # A real copy, not a symlink: common.py finds results/ with Path.resolve(), which would follow a
@@ -75,6 +77,8 @@ train)
   ;;
 serve)
   CFG="${1:?c1|c2|c3}"
+  # NGINX needs 2 descriptors per streamed request; the default soft limit (1024) breaks N=512.
+  ulimit -n 65535 2>/dev/null || ulimit -n "$(ulimit -Hn)"
   read -r AI_API_KEY
   printf '"Bearer %s" 1;\n' "$AI_API_KEY" > /etc/nginx/api_key.conf && chmod 600 /etc/nginx/api_key.conf
   unset AI_API_KEY
